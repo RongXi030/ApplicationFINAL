@@ -42,7 +42,7 @@ public final class TodayProgress {
         LinearLayout head = Ui.hbox(c);
         head.addView(new View(c), Ui.lp(labelW, 1));
         for (String n : names) {
-            TextView t = Ui.text(c, n, 16, Ui.SUB, false);
+            TextView t = Ui.text(c, n, 18, Ui.SUB, false);
             t.setGravity(Gravity.CENTER);
             t.setMaxLines(1);
             head.addView(t, Ui.weight(1));
@@ -93,7 +93,7 @@ public final class TodayProgress {
                 break;
             case Routine.DUE:
                 t.setText(R.string.prog_due);
-                t.setTextSize(16);
+                t.setTextSize(18);
                 t.setBackground(box(DUE_BG, DUE_LINE, Ui.dp(c, 3), rad));
                 t.setContentDescription(slotName + " " + itemName + " " + c.getString(R.string.prog_due));
                 break;
@@ -120,7 +120,7 @@ public final class TodayProgress {
         in.addView(Ui.text(c, CareTypes.emoji(type) + " " + CareTypes.label(c, type), 20, Ui.TEXT, true));
         TextView since = Ui.text(c, "", 19, Ui.TEXT, false);
         in.addView(since, Ui.withMargins(Ui.matchWrap(), c, 0, 6, 0, 0));
-        TextView hint = Ui.text(c, "", 16, Ui.SUB, false);
+        TextView hint = Ui.text(c, "", 18, Ui.SUB, false);
         if (!readOnly) in.addView(hint, Ui.withMargins(Ui.matchWrap(), c, 0, 2, 0, 0));
         MaterialCardView card = Ui.card(c, Ui.WHITE);
         int p = Ui.dp(c, 14);

@@ -327,12 +327,32 @@ public class Db extends SQLiteOpenHelper {
         local.put("memo_path", memoPath);
         getWritableDatabase().insert("records", null, local);
         push("records", id, v);
+        if (memoPath != null) Sync.get(app).pushMemo(id, ts, memoPath);
         return id;
     }
 
     public void deleteRecord(long id) {
+        Models.CareRecord r = record(id);
         getWritableDatabase().delete("records", "id=?", new String[]{"" + id});
         pushDelete("records", id);
+        if (r != null && r.memoPath != null) {
+            //noinspection ResultOfMethodCallIgnored
+            new java.io.File(r.memoPath).delete();
+            pushDelete("memos", id);
+        }
+    }
+
+    /** 這筆紀錄在本機已經有語音備註檔。 */
+    public boolean hasMemoFile(long id) {
+        Models.CareRecord r = record(id);
+        return r != null && r.memoPath != null && new java.io.File(r.memoPath).isFile();
+    }
+
+    /** 從雲端下載語音備註後記下本機路徑（本機欄位，不上傳）。紀錄還沒同步到時回傳 false。 */
+    public boolean setMemoPath(long id, String path) {
+        ContentValues v = new ContentValues();
+        v.put("memo_path", path);
+        return getWritableDatabase().update("records", v, "id=?", new String[]{"" + id}) > 0;
     }
 
     public void updateRecordTime(long id, long ts) {

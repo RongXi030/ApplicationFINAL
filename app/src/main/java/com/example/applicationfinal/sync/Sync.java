@@ -15,6 +15,7 @@ import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.Blob;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentReference;
@@ -26,6 +27,11 @@ import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.WriteBatch;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -42,6 +48,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * groups/{gid}/members/{authUid}    → 群組成員（安全規則用來判斷誰能讀寫）
  * groups/{gid}/users|records|slots|notes|shared|series_skip/{id}
  * groups/{gid}/notifs/{id}          → 給某位成員的通知，對方手機收到後顯示並刪除
+ * groups/{gid}/memos/{紀錄 ID}       → 照顧紀錄的語音備註（Blob），只有照顧者的手機會下載
  * </pre>
  * 私人區（疲勞提醒、小幫手、密碼）完全不經過這裡（NFR-09）。
  * 沒有 google-services.json 時 enabled()=false，所有方法都不做事，App 以單機示範版執行。
@@ -200,6 +207,12 @@ public final class Sync {
             }
         }
         tasks.add(batch.commit());
+        // 語音備註一筆可能接近 1 MiB，不放進批次，各自上傳
+        for (long id : db.ids("records")) {
+            Models.CareRecord r = db.record(id);
+            Map<String, Object> m = r == null ? null : memoDoc(r.ts, r.memoPath);
+            if (m != null) tasks.add(col("memos").document(String.valueOf(id)).set(m));
+        }
         return Tasks.whenAll(tasks);
     }
 
@@ -268,6 +281,7 @@ public final class Sync {
                 for (long id : db.ids(t)) refs.add(col(t).document(String.valueOf(id)));
             }
         }
+        for (long id : db.ids("records")) refs.add(col("memos").document(String.valueOf(id)));
         for (long id : db.ids("users")) {
             String u = db.authUid(id);
             if (u != null && !u.equals(myUid)) refs.add(col("members").document(u));
@@ -395,7 +409,86 @@ public final class Sync {
                 applyChanges(db, t, snap);
             }));
         }
+        listenMemos(db, since);
         listenNotifs();
+    }
+
+    // ───────────── 語音備註（第 9 節：照顧紀錄的語音備註存雲端） ─────────────
+
+    /** Firestore 單一文件上限 1 MiB；32 kbps 的錄音約可錄 3 分半。 */
+    private static final int MEMO_MAX = 900 * 1024;
+
+    /** 上傳一筆紀錄的語音備註；沒有網路時 Firestore 會先存著，連線後自動送出。 */
+    public void pushMemo(long recordId, long ts, String path) {
+        if (!connected()) return;
+        Map<String, Object> m = memoDoc(ts, path);
+        if (m == null) return;
+        col("memos").document(String.valueOf(recordId)).set(m)
+                .addOnFailureListener(e -> Log.w(TAG, "push memo", e));
+    }
+
+    private static Map<String, Object> memoDoc(long ts, String path) {
+        if (path == null) return null;
+        byte[] data = readFile(new File(path));
+        if (data == null || data.length == 0) return null;
+        if (data.length > MEMO_MAX) {
+            Log.w(TAG, "memo too large: " + data.length);
+            return null;
+        }
+        Map<String, Object> m = new HashMap<>();
+        m.put("ts", ts);
+        m.put("data", Blob.fromBytes(data));
+        return m;
+    }
+
+    /** 照顧者的手機（例如換了手機）把雲端的語音備註下載回本機。家人看不到紀錄明細，不下載。 */
+    private void listenMemos(Db db, long since) {
+        Models.User me = db.currentUser();
+        if (me == null || !me.isCaregiver()) return;
+        File dir = new File(app.getFilesDir(), "memos");
+        regs.add(col("memos").whereGreaterThanOrEqualTo("ts", since).addSnapshotListener((snap, err) -> {
+            if (err != null || snap == null) return;
+            boolean any = false;
+            for (DocumentChange dc : snap.getDocumentChanges()) {
+                if (dc.getType() == DocumentChange.Type.REMOVED) continue;
+                long id;
+                try {
+                    id = Long.parseLong(dc.getDocument().getId());
+                } catch (NumberFormatException e) {
+                    continue;
+                }
+                if (db.hasMemoFile(id)) continue;
+                Blob b = dc.getDocument().getBlob("data");
+                if (b == null) continue;
+                //noinspection ResultOfMethodCallIgnored
+                dir.mkdirs();
+                File f = new File(dir, "memo_" + id + ".m4a");
+                if (writeFile(f, b.toBytes()) && db.setMemoPath(id, f.getAbsolutePath())) any = true;
+            }
+            if (any) changed();
+        }));
+    }
+
+    private static byte[] readFile(File f) {
+        if (!f.isFile()) return null;
+        try (InputStream in = new FileInputStream(f)) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toByteArray();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean writeFile(File f, byte[] data) {
+        try (FileOutputStream out = new FileOutputStream(f)) {
+            out.write(data);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /** 換使用者（示範切換）時重新監聽自己的通知。 */

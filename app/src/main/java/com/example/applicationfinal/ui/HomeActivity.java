@@ -155,7 +155,7 @@ public class HomeActivity extends BaseActivity {
         LinearLayout others = Ui.hbox(this);
         String[] ot = {CareTypes.CLINIC, CareTypes.OTHER};
         for (int i = 0; i < ot.length; i++) {
-            View b = careButton(ot[i], 72, Ui.WHITE, Ui.TEXT, 0, false);
+            View b = careButton(ot[i], 72, Ui.WHITE, Ui.TEXT, false);
             others.addView(b, Ui.withMargins(Ui.weight(1), this, i == 0 ? 0 : 6, 0, i == 0 ? 6 : 0, 0));
         }
         add(p, others, 12);
@@ -232,7 +232,6 @@ public class HomeActivity extends BaseActivity {
     // ───────────── S04 夜間 ─────────────
 
     private void renderNight() {
-        long today = DateUtil.dayStart(System.currentTimeMillis());
         LinearLayout col = Ui.vbox(this);
         col.setBackgroundColor(Ui.NIGHT_BG);
         int pad = Ui.dp(this, 12);
@@ -242,7 +241,8 @@ public class HomeActivity extends BaseActivity {
         LinearLayout top = Ui.hbox(this);
         TextView t = Ui.text(this, "🌙 " + getString(R.string.home_night_mode), 20, Ui.NIGHT_TEXT, true);
         top.addView(t, Ui.weight(1));
-        TextView today2 = Ui.text(this, getString(R.string.home_today_count, db.count(today, DateUtil.addDays(today, 1))) + " ›", 18, 0xFFB8C4CE, false);
+        // 夜間也不顯示當日總次數（FR-01-14），只留進入今日紀錄的入口
+        TextView today2 = Ui.text(this, getString(R.string.home_see_all) + " ›", 18, 0xFFB8C4CE, false);
         today2.setOnClickListener(v -> startActivity(new Intent(this, TodayActivity.class)));
         today2.setPadding(Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 12));
         top.addView(today2);
@@ -252,7 +252,7 @@ public class HomeActivity extends BaseActivity {
         if (fatigue != null) col.addView(fatigue, Ui.withMargins(Ui.matchWrap(), this, 0, 4, 0, 8));
 
         // 上半部：半夜起來（佔大面積）
-        View night = careButton(CareTypes.NIGHT, 0, 0xFF2B3A4A, Ui.NIGHT_TEXT, nightCountTonight(), true);
+        View night = careButton(CareTypes.NIGHT, 0, 0xFF2B3A4A, Ui.NIGHT_TEXT, true);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1);
         nlp.topMargin = Ui.dp(this, 8);
         col.addView(night, nlp);
@@ -260,7 +260,7 @@ public class HomeActivity extends BaseActivity {
         // 下半部：換尿布、翻身、餵藥＋更多（拇指可及）
         LinearLayout row = Ui.hbox(this);
         for (String q : CareTypes.NIGHT_QUICK) {
-            View b = careButton(q, 120, Ui.NIGHT_CARD, Ui.WHITE, db.count(q, today, DateUtil.addDays(today, 1)), true);
+            View b = careButton(q, 120, Ui.NIGHT_CARD, Ui.WHITE, true);
             row.addView(b, Ui.withMargins(new LinearLayout.LayoutParams(0, Ui.dp(this, 120), 1), this, 4, 0, 4, 0));
         }
         MaterialCardView more = nightTile("⋯", getString(showMore ? R.string.home_less : R.string.home_more), v -> {
@@ -273,7 +273,7 @@ public class HomeActivity extends BaseActivity {
         if (showMore) {
             LinearLayout row2 = Ui.hbox(this);
             for (String m : new String[]{CareTypes.FEED, CareTypes.BATH, CareTypes.CLINIC, CareTypes.OTHER}) {
-                View b = careButton(m, 96, Ui.NIGHT_CARD, Ui.WHITE, db.count(m, today, DateUtil.addDays(today, 1)), true);
+                View b = careButton(m, 96, Ui.NIGHT_CARD, Ui.WHITE, true);
                 row2.addView(b, Ui.withMargins(new LinearLayout.LayoutParams(0, Ui.dp(this, 96), 1), this, 4, 0, 4, 0));
             }
             col.addView(row2, Ui.withMargins(Ui.matchWrap(), this, 0, 8, 0, 0));
@@ -298,13 +298,8 @@ public class HomeActivity extends BaseActivity {
         return t;
     }
 
-    private int nightCountTonight() {
-        long night = DateUtil.nightKey(System.currentTimeMillis());
-        return db.count(CareTypes.NIGHT, night + 12 * DateUtil.HOUR, DateUtil.addDays(night, 1) + 12 * DateUtil.HOUR);
-    }
-
-    /** 一鍵紀錄大按鈕：圖示＋短字＋右上角今日次數（FR-07-4）。heightDp=0 表示由版面決定高度。 */
-    private View careButton(String type, int heightDp, int bg, int fg, int count, boolean nightMode) {
+    /** 一鍵紀錄大按鈕：圖示＋短字（FR-07-4），不顯示次數（FR-01-14）。heightDp=0 表示由版面決定高度。 */
+    private View careButton(String type, int heightDp, int bg, int fg, boolean nightMode) {
         MaterialCardView card = Ui.card(this, bg);
         if (bg != Ui.WHITE) card.setStrokeColor(nightMode ? 0xFF334455 : bg);
         boolean big = CareTypes.NIGHT.equals(type);
@@ -319,16 +314,6 @@ public class HomeActivity extends BaseActivity {
         in.addView(label);
         card.addView(in, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 heightDp == 0 ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(this, heightDp)));
-        if (count > 0) {
-            TextView badge = Ui.text(this, String.valueOf(count), 16, Ui.WHITE, true);
-            badge.setGravity(Gravity.CENTER);
-            badge.setBackground(Ui.rounded(Ui.ACCENT, Ui.dp(this, 14)));
-            badge.setMinWidth(Ui.dp(this, 30));
-            badge.setPadding(Ui.dp(this, 8), Ui.dp(this, 2), Ui.dp(this, 8), Ui.dp(this, 2));
-            FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
-            blp.setMargins(0, Ui.dp(this, 8), Ui.dp(this, 8), 0);
-            card.addView(badge, blp);
-        }
         card.setContentDescription(CareTypes.label(this, type));
         if (heightDp > 0) card.setMinimumHeight(Ui.dp(this, Math.max(72, heightDp)));
         card.setOnClickListener(v -> {
@@ -429,7 +414,7 @@ public class HomeActivity extends BaseActivity {
         if (kind == null) return null;
         LinearLayout in = Ui.vbox(this);
         LinearLayout head = Ui.hbox(this);
-        head.addView(Ui.text(this, "🔒 " + getString(R.string.private_only_you), 16, night ? 0xFFB8C4CE : Ui.SUB, false), Ui.weight(1));
+        head.addView(Ui.text(this, "🔒 " + getString(R.string.private_only_you), 18, night ? 0xFFB8C4CE : Ui.SUB, false), Ui.weight(1));
         head.addView(Ui.flat(this, getString(R.string.fatigue_dismiss), v -> {
             Fatigue.dismiss(this, kind);
             render();
@@ -538,6 +523,9 @@ public class HomeActivity extends BaseActivity {
             recorder.setAudioSource(MediaRecorder.AudioSource.MIC);
             recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
             recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+            // 語音備註會上傳雲端（單檔上限約 900 KB），用語音品質即可
+            recorder.setAudioSamplingRate(16000);
+            recorder.setAudioEncodingBitRate(32000);
             recorder.setOutputFile(memoFile.getAbsolutePath());
             recorder.prepare();
             recorder.start();

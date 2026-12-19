@@ -35,7 +35,6 @@
     <string name="nav_schedule">班表</string>
     <string name="nav_helper">小幫手</string>
     <string name="nav_settings">設定</string>
-    <string name="nav_fhome">首頁</string>
     <string name="nav_notes">交接筆記</string>
 
     <!-- 照顧項目 -->
@@ -79,7 +78,6 @@
 
     <!-- S03/S04 首頁 -->
     <string name="home_elder">照顧%1$s</string>
-    <string name="home_today_count">今天已記錄 %1$d 次</string>
     <string name="home_hint">點一下就記錄，不用打字。按錯了，10 秒內可以撤銷。</string>
     <string name="home_night_mode">夜間模式</string>
     <string name="home_more">更多</string>
@@ -281,7 +279,7 @@
     <string name="set_leave_cg_q">這會刪除這支手機上所有的照顧紀錄、班表和家人成員，不能復原。確定嗎？</string>
     <string name="set_leave_fam">離開群組</string>
     <string name="set_leave_fam_q">確定要離開照顧群組嗎？你認領的時段會變回等待認領。</string>
-    <string name="set_version">照顧看得見 v1.4</string>
+    <string name="set_version">照顧看得見 v1.5</string>
     <string name="demo_title">示範功能</string>
     <string name="demo_note">示範版的所有成員都在同一支手機，可以切換身分看看家人端畫面。</string>
     <string name="demo_switch">切換使用者</string>

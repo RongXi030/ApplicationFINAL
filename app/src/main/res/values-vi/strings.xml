@@ -33,7 +33,6 @@
     <string name="nav_schedule">Lịch</string>
     <string name="nav_helper">Trợ giúp</string>
     <string name="nav_settings">Cài đặt</string>
-    <string name="nav_fhome">Trang chính</string>
     <string name="nav_notes">Ghi chú</string>
 
     <string name="care_night">Thức dậy đêm</string>
@@ -74,7 +73,6 @@
     <string name="role_demo_note">Bản thử nghiệm: sau khi người nhà vào nhóm, app sẽ chuyển sang người nhà. Vào Cài đặt › Đổi người dùng để quay lại.</string>
 
     <string name="home_elder">Chăm sóc %1$s</string>
-    <string name="home_today_count">Hôm nay đã ghi %1$d lần</string>
     <string name="home_hint">Bấm một lần là ghi lại, không cần gõ chữ. Bấm nhầm thì có 10 giây để hủy.</string>
     <string name="home_night_mode">Chế độ ban đêm</string>
     <string name="home_more">Thêm</string>
@@ -262,7 +260,7 @@
     <string name="set_leave_cg_q">Việc này sẽ xóa hết ghi chép, lịch và người nhà trên điện thoại này, không lấy lại được. Bạn chắc chứ?</string>
     <string name="set_leave_fam">Rời nhóm</string>
     <string name="set_leave_fam_q">Bạn chắc muốn rời nhóm? Các buổi bạn đã nhận sẽ trở lại chờ người nhận.</string>
-    <string name="set_version">照顧看得見 v1.4</string>
+    <string name="set_version">照顧看得見 v1.5</string>
     <string name="demo_title">Chức năng thử nghiệm</string>
     <string name="demo_note">Bản thử nghiệm: mọi người dùng chung một điện thoại, có thể đổi người dùng để xem màn hình của người nhà.</string>
     <string name="demo_switch">Đổi người dùng</string>

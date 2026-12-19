@@ -136,11 +136,16 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected View topBar(CharSequence title, boolean back, View... actions) {
+        // 家人端導覽列沒有「首頁」格（規格 6.1：週報｜班表｜交接筆記｜設定），分頁畫面左上角提供返回家人首頁
+        boolean toFamilyHome = !back && me != null && !me.isCaregiver() && !(this instanceof FamilyHomeActivity);
         LinearLayout bar = Ui.hbox(this);
         bar.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 4));
         bar.setMinimumHeight(Ui.dp(this, 60));
-        if (back) {
-            TextView b = Ui.flat(this, "←", v -> finish());
+        if (back || toFamilyHome) {
+            TextView b = Ui.flat(this, "←", v -> {
+                if (toFamilyHome && isTaskRoot()) startActivity(new Intent(this, FamilyHomeActivity.class));
+                finish();
+            });
             b.setTextSize(26);
             b.setContentDescription(getString(R.string.back));
             bar.addView(b, Ui.lp(Ui.dp(this, 56), Ui.dp(this, 56)));
@@ -167,7 +172,6 @@ public abstract class BaseActivity extends AppCompatActivity {
                     {NAV_SETTINGS, "⚙️", getString(R.string.nav_settings)}};
         } else {
             items = new String[][]{
-                    {NAV_FHOME, "🏠", getString(R.string.nav_fhome)},
                     {NAV_WEEK, "📊", getString(R.string.nav_week)},
                     {NAV_SCHEDULE, "📅", getString(R.string.nav_schedule)},
                     {NAV_NOTES, "📒", getString(R.string.nav_notes)},
@@ -181,7 +185,7 @@ public abstract class BaseActivity extends AppCompatActivity {
             boolean on = it[0].equals(current);
             TextView icon = Ui.text(this, it[1], 22, Ui.TEXT, false);
             icon.setGravity(Gravity.CENTER);
-            TextView label = Ui.text(this, it[2], 14, on ? Ui.PRIMARY : Ui.SUB, on);
+            TextView label = Ui.text(this, it[2], 18, on ? Ui.PRIMARY : Ui.SUB, on);
             label.setGravity(Gravity.CENTER);
             label.setMaxLines(1);
             cell.addView(icon);

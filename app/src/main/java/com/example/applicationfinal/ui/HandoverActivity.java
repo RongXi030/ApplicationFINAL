@@ -87,7 +87,7 @@ public class HandoverActivity extends BaseActivity {
             MaterialButton b = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
             b.setId(200 + i);
             b.setText(cats[i]);
-            b.setTextSize(17);
+            b.setTextSize(18);
             b.setCheckable(true);
             b.setPadding(0, 0, 0, 0);
             tg.addView(b, Ui.weight(1));
