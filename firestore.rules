@@ -44,7 +44,7 @@ service cloud.firestore {
       // 照顧紀錄、班表、交接筆記、使用者、通知……
       match /{collection}/{docId} {
         allow read, write: if isMember(gid) && collection != 'members';
-
+      }
     }
   }
 }
