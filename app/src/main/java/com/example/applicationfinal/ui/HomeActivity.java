@@ -346,7 +346,7 @@ public class HomeActivity extends BaseActivity {
         pendingMemo = null;
         undoId = db.addRecord(type, sub, now, me.id, memo);
         feedback(source);
-        // 回饋只顯示剛記錄的項目與時間（如「換尿布 14:32 已記錄」），不顯示任何次數（FR-01-2）
+        // 回饋只顯示剛記錄的項目與時間（如「換尿布 14:32 已記錄」），不顯示任何次數（FR-01-6）
         boolean otherSub = CareTypes.OTHER.equals(type) && sub != null;
         undoText = "✅ " + getString(R.string.home_recorded_at, CareTypes.label(this, otherSub ? sub : type), DateUtil.hm(now));
         undoLeft = 10;
