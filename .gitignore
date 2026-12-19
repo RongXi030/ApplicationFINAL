@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# 每個人自己的 Android Studio 設定（選哪台手機／虛擬機）
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+*.apk
