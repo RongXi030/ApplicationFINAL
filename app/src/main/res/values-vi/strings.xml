@@ -121,6 +121,7 @@
     <string name="week_card_title">Báo cáo chăm sóc %1$s</string>
     <string name="week_card_total">Tuần này chăm sóc tổng cộng %1$d lần</string>
     <string name="week_speak_intro">Từ %1$s đến %2$s, tuần này %3$s được chăm sóc tổng cộng %4$d lần.</string>
+    <string name="speak_date">ngày %2$d tháng %1$d</string>
     <string name="week_speak_item">%1$s %2$d lần, </string>
     <string name="week_speak_night">Có %1$d đêm phải thức dậy, tổng cộng %2$d lần.</string>
     <string name="week_speak_more">Nhiều hơn tuần trước %1$d lần.</string>

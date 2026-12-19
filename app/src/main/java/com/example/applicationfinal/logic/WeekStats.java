@@ -72,11 +72,18 @@ public class WeekStats {
         return totals[index(CareTypes.NIGHT)];
     }
 
+    /** 朗讀用的日期：「12 月 7 日」。寫成「12/7」時語音會念成分數。 */
+    static String spokenDate(Context c, long ms) {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTimeInMillis(ms);
+        return c.getString(R.string.speak_date, cal.get(java.util.Calendar.MONTH) + 1, cal.get(java.util.Calendar.DAY_OF_MONTH));
+    }
+
     /** 給語音朗讀與 LINE 分享的文字摘要。 */
     public String summary(Context c, String elder) {
         StringBuilder sb = new StringBuilder();
-        sb.append(c.getString(R.string.week_speak_intro, DateUtil.md(weekStart),
-                DateUtil.md(DateUtil.addDays(weekStart, 6)), elder, total));
+        sb.append(c.getString(R.string.week_speak_intro, spokenDate(c, weekStart),
+                spokenDate(c, DateUtil.addDays(weekStart, 6)), elder, total));
         for (int i = 0; i < CareTypes.MAIN.length; i++) {
             if (totals[i] == 0) continue;
             sb.append(c.getString(R.string.week_speak_item, CareTypes.label(c, CareTypes.MAIN[i]), totals[i]));
