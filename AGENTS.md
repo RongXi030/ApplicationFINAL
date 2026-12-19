@@ -29,7 +29,8 @@
 ## 3. Commit
 
 - 一個 commit 做一件事，訊息格式：`<type>: <說明>`，例如 `feat: 新增登入頁面`。
-- 不要 commit 這些檔案：`local.properties`、`google-services.json` 中的金鑰、`.idea/`、`build/`、任何含密碼或 API key 的檔案。
+- 不要 commit 這些檔案：`local.properties`、`.idea/`、`build/`、任何含密碼或私密金鑰的檔案。
+- 不要修改、刪除 `app/google-services.json`，也不要把它加進 `.gitignore`。這個檔案是組員共用的 Firebase 設定，需要更新時由組員從 Firebase 後台重新下載。
 
 ## 4. 開 PR
 
