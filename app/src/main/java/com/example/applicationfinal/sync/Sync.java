@@ -141,6 +141,7 @@ public final class Sync {
             gd.put("caregiverId", g.caregiverId);
             gd.put("code", g.code);
             gd.put("codeExpiry", g.codeExpiry);
+            gd.put("routine", db.routineJson());
             DocumentReference ref = fs().collection("groups").document(gid);
             return ref.set(gd)
                     .onSuccessTask(x -> ref.collection("members").document(uid).set(member(g.code)))
@@ -312,6 +313,7 @@ public final class Sync {
         m.put("caregiverId", g.caregiverId);
         m.put("code", g.code);
         m.put("codeExpiry", g.codeExpiry);
+        m.put("routine", Db.get(app).routineJson());
         groupDoc().set(m, SetOptions.merge());
     }
 
@@ -435,7 +437,8 @@ public final class Sync {
     private void applyGroup(DocumentSnapshot g) {
         Long cg = g.getLong("caregiverId");
         Long exp = g.getLong("codeExpiry");
-        Db.get(app).applyRemoteGroup(g.getString("elder"), cg == null ? 0 : cg, g.getString("code"), exp == null ? 0 : exp);
+        Db.get(app).applyRemoteGroup(g.getString("elder"), cg == null ? 0 : cg, g.getString("code"), exp == null ? 0 : exp,
+                g.getString("routine"));
     }
 
     private void applyChanges(Db db, String table, QuerySnapshot snap) {

@@ -9,7 +9,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.applicationfinal.R;
+import com.example.applicationfinal.data.CareTypes;
 import com.example.applicationfinal.data.Models;
+import com.example.applicationfinal.logic.Fatigue;
 import com.example.applicationfinal.data.Prefs;
 import com.example.applicationfinal.notify.Alarms;
 import com.example.applicationfinal.sync.Sync;
@@ -61,20 +63,27 @@ public class SettingsActivity extends BaseActivity {
             nr.addView(Ui.secondary(this, DateUtil.hm(Prefs.nightEnd(this)), v -> pickTime(false)), Ui.weight(1));
             add(p, nr, 6);
 
-            // 單日照顧上限
+            // 每日例行設定（首頁進度格與計時卡）
+            section(p, "🗓️ " + getString(R.string.routine_title));
+            add(p, Ui.sub(this, getString(R.string.routine_entry_hint)), 2);
+            add(p, Ui.secondary(this, getString(R.string.routine_title) + " ›", v -> startActivity(new Intent(this, RoutineActivity.class))), 6);
+
+            // 各項目單日上限：選項目後用加減按鈕設定（FR-05-2）
             section(p, "🔒 " + getString(R.string.set_limit));
             add(p, Ui.sub(this, getString(R.string.set_limit_hint)), 2);
+            add(p, Ui.secondary(this, CareTypes.emoji(limitItem) + " " + CareTypes.label(this, limitItem) + "  ▾", v -> pickLimitItem()), 6);
             LinearLayout lr = Ui.hbox(this);
             lr.setGravity(Gravity.CENTER);
+            int cur = Prefs.itemLimit(this, limitItem);
             lr.addView(Ui.secondary(this, "－", v -> {
-                Prefs.setDailyLimit(this, Math.max(5, Prefs.dailyLimit(this) - 5));
+                Prefs.setItemLimit(this, limitItem, Math.max(0, cur - 1));
                 render();
             }), Ui.lp(Ui.dp(this, 72), Ui.dp(this, 56)));
-            TextView lim = Ui.text(this, getString(R.string.set_limit_value, Prefs.dailyLimit(this)), 22, Ui.TEXT, true);
+            TextView lim = Ui.text(this, cur == 0 ? getString(R.string.set_limit_off) : getString(R.string.set_limit_value, cur), 22, Ui.TEXT, true);
             lim.setGravity(Gravity.CENTER);
             lr.addView(lim, Ui.weight(1));
             lr.addView(Ui.secondary(this, "＋", v -> {
-                Prefs.setDailyLimit(this, Math.min(200, Prefs.dailyLimit(this) + 5));
+                Prefs.setItemLimit(this, limitItem, Math.min(99, cur + 1));
                 render();
             }), Ui.lp(Ui.dp(this, 72), Ui.dp(this, 56)));
             add(p, lr, 6);
@@ -135,6 +144,24 @@ public class SettingsActivity extends BaseActivity {
         add(p, Ui.sub(this, getString(R.string.set_version)), 12);
 
         setScreen(topBar(getString(R.string.nav_settings), false), p, NAV_SETTINGS, true);
+    }
+
+    private String limitItem = CareTypes.DIAPER;
+
+    private void pickLimitItem() {
+        String[] items = Fatigue.LIMIT_ITEMS;
+        String[] names = new String[items.length];
+        for (int i = 0; i < items.length; i++) {
+            int v = Prefs.itemLimit(this, items[i]);
+            names[i] = CareTypes.emoji(items[i]) + " " + CareTypes.label(this, items[i]) + "（"
+                    + (v == 0 ? getString(R.string.set_limit_off) : getString(R.string.set_limit_value, v)) + "）";
+        }
+        new MaterialAlertDialogBuilder(this).setTitle(R.string.set_limit)
+                .setItems(names, (d, which) -> {
+                    limitItem = items[which];
+                    render();
+                })
+                .setNegativeButton(R.string.cancel, null).show();
     }
 
     private void section(LinearLayout p, String title) {

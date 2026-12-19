@@ -2,6 +2,7 @@ package com.example.applicationfinal.ui;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.MediaRecorder;
@@ -18,6 +19,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,6 +30,7 @@ import com.example.applicationfinal.R;
 import com.example.applicationfinal.data.CareTypes;
 import com.example.applicationfinal.data.Prefs;
 import com.example.applicationfinal.logic.Fatigue;
+import com.example.applicationfinal.logic.Routine;
 import com.example.applicationfinal.notify.Notifier;
 import com.example.applicationfinal.util.DateUtil;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -35,6 +38,9 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
 
 /** S03 照顧者首頁（一鍵紀錄）／S04 夜間模式／S05 其他選單／S13 疲勞提醒卡。 */
 public class HomeActivity extends BaseActivity {
@@ -55,10 +61,21 @@ public class HomeActivity extends BaseActivity {
     private long memoStart;
     private String pendingMemo;
 
+    // 今日進度
+    private Routine routine;
+    private String lastSig;
+    private final List<Runnable> timerUpdaters = new ArrayList<>();
+
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
             if (isNightNow() != lastNight) render();
+            else if (!lastNight && routine != null) {
+                long now = System.currentTimeMillis();
+                // 時段結束、計時超過間隔時才重畫；其餘只更新「距上次多久」的文字
+                if (!TodayProgress.signature(routine, TodayProgress.compute(db, routine, now), db, now).equals(lastSig)) render();
+                else for (Runnable r : timerUpdaters) r.run();
+            }
             handler.postDelayed(this, 30_000);
         }
     };
@@ -99,49 +116,117 @@ public class HomeActivity extends BaseActivity {
     // ───────────── S03 日間 ─────────────
 
     private void renderDay() {
-        long today = DateUtil.dayStart(System.currentTimeMillis());
-        int todayCount = db.count(today, DateUtil.addDays(today, 1));
+        long now = System.currentTimeMillis();
+        routine = Routine.parse(db.routineJson());
+        timerUpdaters.clear();
 
+        // 頂部列：日期、長輩稱呼、群組入口
         LinearLayout top = Ui.hbox(this);
-        top.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 4));
-        LinearLayout left = Ui.vbox(this);
-        left.addView(Ui.text(this, getString(R.string.home_elder, db.group().elder), 22, Ui.TEXT, true));
-        TextView cnt = Ui.text(this, "📋 " + getString(R.string.home_today_count, todayCount) + "  ›", 18, Ui.PRIMARY, true);
-        left.addView(cnt);
-        left.setOnClickListener(v -> startActivity(new Intent(this, TodayActivity.class)));
-        left.setContentDescription(getString(R.string.today_title));
-        top.addView(left, Ui.weight(1));
-        MaterialButton members = Ui.flat(this, "👥", v -> startActivity(new Intent(this, GroupActivity.class)));
-        members.setTextSize(26);
-        members.setContentDescription(getString(R.string.group_title));
-        top.addView(members, Ui.lp(Ui.dp(this, 64), Ui.dp(this, 64)));
+        top.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 4));
+        String[] wk = getResources().getStringArray(R.array.weekdays_short);
+        top.addView(Ui.text(this, DateUtil.md(now) + "（" + wk[DateUtil.dayIndexInWeek(now)] + "）" + db.group().elder, 22, Ui.TEXT, true), Ui.weight(1));
+        MaterialButton members = Ui.flat(this, getString(R.string.home_group), v -> startActivity(new Intent(this, GroupActivity.class)));
+        members.setTextSize(20);
+        top.addView(members, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 56)));
 
         LinearLayout p = page();
         View fatigue = fatigueCard(false);
         if (fatigue != null) add(p, fatigue, 4);
 
-        // 半夜起來：最上方整列（FR-01-4）
-        View night = careButton(CareTypes.NIGHT, 96, Ui.NIGHT_CARD, Ui.NIGHT_TEXT, nightCountTonight(), false);
-        add(p, night, 8);
+        // 半夜起來：最上方整列，白天顯示昨晚幾次（FR-01-4）
+        add(p, nightBanner(), 8);
 
-        GridLayout grid = new GridLayout(this);
-        grid.setColumnCount(2);
-        for (String t : CareTypes.GRID) {
-            View b = careButton(t, 100, Ui.WHITE, Ui.TEXT, db.count(t, today, DateUtil.addDays(today, 1)), false);
-            GridLayout.LayoutParams lp = new GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f));
-            lp.width = 0;
-            lp.setMargins(Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
-            grid.addView(b, lp);
+        // 今日進度格（定時項目）
+        Routine.Cell[][] g = TodayProgress.compute(db, routine, now);
+        lastSig = TodayProgress.signature(routine, g, db, now);
+        add(p, TodayProgress.grid(this, routine, g, false, this::onCell, (item, v) -> record(item, null, v)), 12);
+
+        // 計時卡（不定時項目）
+        LinearLayout timers = Ui.hbox(this);
+        for (int i = 0; i < Routine.TIMERS.length; i++) {
+            String t = Routine.TIMERS[i];
+            MaterialCardView card = TodayProgress.timerCard(this, routine, t, false, v -> record(t, null, v));
+            timerUpdaters.add((Runnable) card.getTag());
+            timers.addView(card, Ui.withMargins(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1), this, i == 0 ? 0 : 6, 0, i == 0 ? 6 : 0, 0));
         }
-        LinearLayout.LayoutParams glp = Ui.matchWrap();
-        glp.setMargins(-Ui.dp(this, 6), Ui.dp(this, 6), -Ui.dp(this, 6), 0);
-        p.addView(grid, glp);
+        add(p, timers, 12);
 
-        View other = careButton(CareTypes.OTHER, 80, Ui.WHITE, Ui.TEXT, db.count(CareTypes.OTHER, today, DateUtil.addDays(today, 1)), false);
-        add(p, other, 6);
-        add(p, Ui.sub(this, getString(R.string.home_hint)), 12);
+        // 其他按鈕列：陪同就醫、其他
+        LinearLayout others = Ui.hbox(this);
+        String[] ot = {CareTypes.CLINIC, CareTypes.OTHER};
+        for (int i = 0; i < ot.length; i++) {
+            View b = careButton(ot[i], 72, Ui.WHITE, Ui.TEXT, 0, false);
+            others.addView(b, Ui.withMargins(Ui.weight(1), this, i == 0 ? 0 : 6, 0, i == 0 ? 6 : 0, 0));
+        }
+        add(p, others, 12);
+
+        MaterialButton all = Ui.flat(this, getString(R.string.home_see_all) + " ›", v -> startActivity(new Intent(this, TodayActivity.class)));
+        all.setTextSize(19);
+        add(p, all, 8);
 
         setScreen(top, p, NAV_HOME, true);
+    }
+
+    /** 白天的「半夜起來」橫幅：按一下記錄，下方顯示昨晚起來幾次。 */
+    private View nightBanner() {
+        MaterialCardView card = Ui.card(this, Ui.WHITE);
+        card.setStrokeColor(0xFF2F6FD6);
+        card.setStrokeWidth(Ui.dp(this, 3));
+        LinearLayout in = Ui.vbox(this);
+        in.setGravity(Gravity.CENTER);
+        in.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
+        in.addView(centered(Ui.text(this, CareTypes.emoji(CareTypes.NIGHT) + " " + CareTypes.label(this, CareTypes.NIGHT), 26, Ui.TEXT, true)));
+        String last = getString(R.string.home_last_night, lastNightCount());
+        in.addView(centered(Ui.text(this, last, 18, Ui.SUB, false)));
+        card.addView(in, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        card.setMinimumHeight(Ui.dp(this, 88));
+        card.setContentDescription(CareTypes.label(this, CareTypes.NIGHT) + "，" + last);
+        card.setOnClickListener(v -> record(CareTypes.NIGHT, null, v));
+        return card;
+    }
+
+    /** 昨晚（昨天 12:00 到今天 12:00）半夜起來的次數。 */
+    private int lastNightCount() {
+        long y = DateUtil.addDays(DateUtil.dayStart(System.currentTimeMillis()), -1);
+        return db.count(CareTypes.NIGHT, y + 12 * DateUtil.HOUR, DateUtil.addDays(y, 1) + 12 * DateUtil.HOUR);
+    }
+
+    /** 點進度格：未完成的格子記錄一次並放進這一格；已完成的格子展開「改時間」「撤銷」。 */
+    private void onCell(String item, int slot, Routine.Cell cell, View v) {
+        if (cell.state != Routine.DONE) {
+            record(item, Routine.slotTag(slot), v);
+            return;
+        }
+        PopupMenu m = new PopupMenu(this, v);
+        m.getMenu().add(0, 1, 0, R.string.today_change_time);
+        m.getMenu().add(0, 2, 1, R.string.prog_undo);
+        m.setOnMenuItemClickListener(it -> {
+            if (it.getItemId() == 1) changeTime(cell.record.id, cell.record.ts);
+            else {
+                db.deleteRecord(cell.record.id);
+                Toast.makeText(this, R.string.home_undone, Toast.LENGTH_SHORT).show();
+                render();
+            }
+            return true;
+        });
+        m.show();
+    }
+
+    private void changeTime(long id, long ts) {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(ts);
+        new TimePickerDialog(this, android.R.style.Theme_Holo_Light_Dialog_NoActionBar, (tp, h, min) -> {
+            Calendar n = Calendar.getInstance();
+            n.setTimeInMillis(ts);
+            n.set(Calendar.HOUR_OF_DAY, h);
+            n.set(Calendar.MINUTE, min);
+            if (n.getTimeInMillis() > System.currentTimeMillis()) {
+                Toast.makeText(this, R.string.today_future, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            db.updateRecordTime(id, n.getTimeInMillis());
+            render();
+        }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), true).show();
     }
 
     // ───────────── S04 夜間 ─────────────
@@ -261,18 +346,15 @@ public class HomeActivity extends BaseActivity {
         pendingMemo = null;
         undoId = db.addRecord(type, sub, now, me.id, memo);
         feedback(source);
-        int n;
         String label;
-        if (CareTypes.NIGHT.equals(type)) {
-            n = nightCountTonight();
-            label = getString(R.string.home_recorded_night, n);
-        } else {
+        if (CareTypes.NIGHT.equals(type)) label = getString(R.string.home_recorded_night, nightCountTonight());
+        else if (isNightNow()) {
+            // 夜間模式維持原設計：顯示今天第幾次
             long today = DateUtil.dayStart(now);
-            n = CareTypes.OTHER.equals(type) ? db.count(CareTypes.OTHER, today, DateUtil.addDays(today, 1))
-                    : db.count(type, today, DateUtil.addDays(today, 1));
-            label = getString(R.string.home_recorded, n);
-        }
-        undoText = "✅ " + (sub != null ? CareTypes.label(this, sub) : CareTypes.label(this, type)) + "　" + label;
+            label = getString(R.string.home_recorded, db.count(type, today, DateUtil.addDays(today, 1)));
+        } else label = DateUtil.hm(now); // 首頁不顯示當日次數（FR-01-14）
+        boolean otherSub = CareTypes.OTHER.equals(type) && sub != null;
+        undoText = "✅ " + CareTypes.label(this, otherSub ? sub : type) + "　" + label;
         undoLeft = 10;
         checkFatigue();
         render();
@@ -360,7 +442,7 @@ public class HomeActivity extends BaseActivity {
         }));
         in.addView(head);
         String msg = Fatigue.NIGHT.equals(kind) ? getString(R.string.fatigue_msg_night)
-                : getString(R.string.fatigue_msg_limit, Prefs.dailyLimit(this));
+                : limitMsg();
         in.addView(Ui.text(this, msg, 20, night ? Ui.WHITE : Ui.TEXT, true));
         LinearLayout btns = Ui.hbox(this);
         btns.setPadding(0, Ui.dp(this, 10), 0, 0);
@@ -382,6 +464,12 @@ public class HomeActivity extends BaseActivity {
         btns.addView(see, Ui.weight(1));
         in.addView(btns);
         return Ui.cardWith(this, night ? 0xFF3A2E22 : Ui.ACCENT_LIGHT, in);
+    }
+
+    private String limitMsg() {
+        String item = Fatigue.overLimitItem(this);
+        if (item == null) item = CareTypes.DIAPER;
+        return getString(R.string.fatigue_msg_limit, CareTypes.label(this, item), Prefs.itemLimit(this, item));
     }
 
     // ───────────── S05 其他選單 ─────────────
