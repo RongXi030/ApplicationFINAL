@@ -346,15 +346,9 @@ public class HomeActivity extends BaseActivity {
         pendingMemo = null;
         undoId = db.addRecord(type, sub, now, me.id, memo);
         feedback(source);
-        String label;
-        if (CareTypes.NIGHT.equals(type)) label = getString(R.string.home_recorded_night, nightCountTonight());
-        else if (isNightNow()) {
-            // 夜間模式維持原設計：顯示今天第幾次
-            long today = DateUtil.dayStart(now);
-            label = getString(R.string.home_recorded, db.count(type, today, DateUtil.addDays(today, 1)));
-        } else label = DateUtil.hm(now); // 首頁不顯示當日次數（FR-01-14）
+        // 回饋只顯示剛記錄的項目與時間（如「換尿布 14:32 已記錄」），不顯示任何次數（FR-01-2）
         boolean otherSub = CareTypes.OTHER.equals(type) && sub != null;
-        undoText = "✅ " + CareTypes.label(this, otherSub ? sub : type) + "　" + label;
+        undoText = "✅ " + getString(R.string.home_recorded_at, CareTypes.label(this, otherSub ? sub : type), DateUtil.hm(now));
         undoLeft = 10;
         checkFatigue();
         render();

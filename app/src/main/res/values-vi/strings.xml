@@ -262,7 +262,7 @@
     <string name="set_leave_cg_q">Việc này sẽ xóa hết ghi chép, lịch và người nhà trên điện thoại này, không lấy lại được. Bạn chắc chứ?</string>
     <string name="set_leave_fam">Rời nhóm</string>
     <string name="set_leave_fam_q">Bạn chắc muốn rời nhóm? Các buổi bạn đã nhận sẽ trở lại chờ người nhận.</string>
-    <string name="set_version">照顧看得見 v1.3</string>
+    <string name="set_version">照顧看得見 v1.4</string>
     <string name="demo_title">Chức năng thử nghiệm</string>
     <string name="demo_note">Bản thử nghiệm: mọi người dùng chung một điện thoại, có thể đổi người dùng để xem màn hình của người nhà.</string>
     <string name="demo_switch">Đổi người dùng</string>
@@ -333,4 +333,5 @@
     <string name="routine_bad_range">Giờ kết thúc phải sau giờ bắt đầu</string>
     <string name="routine_cloud_note">Cài đặt này được đồng bộ cho người nhà, đổi điện thoại vẫn dùng được.</string>
     <string name="set_limit_off">Không giới hạn</string>
+    <string name="home_recorded_at">Đã ghi %1$s lúc %2$s</string>
 </resources>
