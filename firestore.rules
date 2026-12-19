@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// 照顧看得見 — Firestore 安全規則
+// 只有群組成員（groups/{gid}/members/{自己的登入 ID} 存在）才能讀寫該群組的資料。
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(gid) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid));
+    }
+
+    function group(gid) {
+      return get(/databases/$(database)/documents/groups/$(gid)).data;
+    }
+
+    // 邀請碼：登入後可以用 6 碼查單一文件（不能列出全部），只有群組成員能建立或刪除
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update: if isMember(request.resource.data.gid);
+      allow delete: if isMember(resource.data.gid);
+    }
+
+    match /groups/{gid} {
+      // 建立群組的人必須把自己寫成 ownerUid
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow read, update, delete: if isMember(gid);
+
+      // 成員：群組建立者，或拿著正確且未過期邀請碼的人，才能把自己加進來
+      match /members/{uid} {
+        allow create: if signedIn() && request.auth.uid == uid && (
+          group(gid).ownerUid == uid ||
+          (request.resource.data.code == group(gid).code
+            && request.time.toMillis() < group(gid).codeExpiry)
+        );
+        allow read, delete: if isMember(gid);
+      }
+
+      // 照顧紀錄、班表、交接筆記、使用者、通知……
+      match /{collection}/{docId} {
+        allow read, write: if isMember(gid) && collection != 'members';
+      }
+    }
+  }
+}

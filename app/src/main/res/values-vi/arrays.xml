@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="weekdays">
+        <item>Thứ 2</item><item>Thứ 3</item><item>Thứ 4</item><item>Thứ 5</item><item>Thứ 6</item><item>Thứ 7</item><item>CN</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>T2</item><item>T3</item><item>T4</item><item>T5</item><item>T6</item><item>T7</item><item>CN</item>
+    </string-array>
+    <string-array name="font_sizes">
+        <item>Vừa</item><item>Lớn</item><item>Rất lớn</item>
+    </string-array>
+    <string-array name="elder_names">
+        <item>Mẹ</item><item>Bố</item><item>Bố chồng</item><item>Mẹ chồng</item><item>Bà</item><item>Ông</item>
+    </string-array>
+    <string-array name="caregiver_names">
+        <item>Con trai</item><item>Con gái</item><item>Con dâu</item><item>Vợ</item><item>Chồng</item>
+    </string-array>
+    <string-array name="family_names">
+        <item>Em gái</item><item>Chị gái</item><item>Anh trai</item><item>Em trai</item><item>Chồng</item><item>Vợ</item><item>Con trai</item><item>Con gái</item><item>Cháu</item>
+    </string-array>
+    <string-array name="note_categories">
+        <item>Thói quen</item><item>Thuốc</item><item>Chú ý</item>
+    </string-array>
+
+    <string-array name="tpl_habit">
+        <item>Buổi sáng quen uống nước ấm trước</item>
+        <item>Thích nghe nhạc xưa</item>
+        <item>Ngủ trưa khoảng một tiếng</item>
+        <item>Sợ lạnh, cần đắp thêm chăn</item>
+        <item>Buổi tối dễ bứt rứt, cần nói chuyện cùng</item>
+        <item>Thích có người đi dạo cùng</item>
+    </string-array>
+    <string-array name="tpl_med">
+        <item>Uống thuốc huyết áp sau bữa sáng</item>
+        <item>Uống thuốc trước khi ngủ sau bữa tối</item>
+        <item>Thuốc để trong hộp cạnh tủ lạnh</item>
+        <item>Thuốc phải nghiền nhỏ trộn vào cháo</item>
+        <item>Không tự thêm hay ngừng thuốc</item>
+    </string-array>
+    <string-array name="tpl_caution">
+        <item>Hay muốn mở cửa đi ra, phải khóa cửa</item>
+        <item>Dùng xong phải khóa van ga tổng</item>
+        <item>Nuốt khó, thức ăn phải cắt nhỏ</item>
+        <item>Khoảng 2 tiếng trở mình một lần</item>
+        <item>Bên phải không cử động được, đỡ bên trái</item>
+        <item>Nếu bị ngã hoặc sốt hãy gọi ngay cho tôi</item>
+    </string-array>
+
+    <string-array name="service_names">
+        <item>Chăm sóc và dịch vụ chuyên môn</item>
+        <item>Đưa đón đi lại</item>
+        <item>Dụng cụ hỗ trợ và nhà không rào cản</item>
+        <item>Dịch vụ nghỉ ngơi cho người chăm sóc</item>
+    </string-array>
+    <string-array name="service_short">
+        <item>Có người đến nhà giúp tắm, cho ăn, trở mình, hoặc ban ngày đến trung tâm chăm sóc.</item>
+        <item>Có xe đưa đón ông bà đi khám bệnh, đi tập phục hồi.</item>
+        <item>Xe lăn, nệm hơi, tay vịn, chống trơn nhà tắm, nhà nước hỗ trợ một phần.</item>
+        <item>Để người chăm sóc nghỉ vài tiếng hoặc vài ngày, có người khác chăm giúp.</item>
+    </string-array>
+    <string-array name="service0_paras">
+        <item>Chăm sóc tại nhà: nhân viên chăm sóc đến nhà, giúp ông bà tắm, ăn, thay tã, trở mình, đi dạo hoặc đi khám bệnh.</item>
+        <item>Chăm sóc ban ngày: ban ngày ông bà đến trung tâm, có người ở bên, có hoạt động, có cơm trưa, tối về nhà.</item>
+        <item>Gửi chăm tại gia đình: ban ngày ông bà đến nhà của nhân viên chăm sóc, ít người hơn.</item>
+        <item>Dịch vụ chuyên môn: chuyên viên phục hồi, y tá, chuyên viên dinh dưỡng đến nhà, chỉ bạn cách chăm sóc đỡ mệt hơn.</item>
+        <item>Chi phí: nhà nước hỗ trợ phần lớn, gia đình trả một phần nhỏ tùy hoàn cảnh kinh tế.</item>
+        <item>Cách đăng ký: gọi 1966, chuyên viên sẽ đến nhà đánh giá rồi cùng lập kế hoạch chăm sóc.</item>
+    </string-array>
+    <string-array name="service1_paras">
+        <item>Đưa đón: khi đưa ông bà đi bệnh viện, tái khám, tập phục hồi, có thể đăng ký xe đưa đón.</item>
+        <item>Phù hợp khi: ông bà đi lại khó, ngồi xe lăn, hoặc trong nhà không ai lái xe đưa đi được.</item>
+        <item>Chi phí: nhà nước hỗ trợ một phần, tự trả một phần tùy khoảng cách và hoàn cảnh.</item>
+        <item>Cách đăng ký: gọi 1966, chuyên viên đánh giá rồi sắp xếp.</item>
+    </string-array>
+    <string-array name="service2_paras">
+        <item>Dụng cụ hỗ trợ: xe lăn, khung tập đi, nệm hơi, máy chuyển người, ghế bô, có thể thuê hoặc mua, nhà nước hỗ trợ một phần.</item>
+        <item>Nhà không rào cản: tay vịn nhà tắm, sàn chống trơn, tấm dốc, giúp ông bà an toàn hơn và người chăm sóc ít bị thương hơn.</item>
+        <item>Lợi ích: trở mình, chuyển người đỡ tốn sức, giảm nguy cơ người chăm sóc bị đau lưng.</item>
+        <item>Cách đăng ký: gọi 1966, chuyên viên hoặc trung tâm dụng cụ sẽ đến nhà xem cần gì.</item>
+    </string-array>
+    <string-array name="service3_paras">
+        <item>Dịch vụ nghỉ ngơi: để người chăm sóc được nghỉ. Nghỉ khỏe rồi mới chăm được lâu dài.</item>
+        <item>Nghỉ ngơi tại nhà: có người đến nhà, chăm ông bà thay bạn vài tiếng.</item>
+        <item>Nghỉ ngơi ban ngày: ông bà đến trung tâm ban ngày, bạn được nghỉ hoặc lo việc riêng.</item>
+        <item>Nghỉ ngơi tại cơ sở: ông bà ở tạm cơ sở chăm sóc vài ngày, bạn có thể ngủ đủ, đi khám bệnh, thậm chí về quê thăm nhà.</item>
+        <item>Dùng dịch vụ nghỉ ngơi không phải lười biếng, cũng không phải bất hiếu. Đây là dịch vụ nhà nước dành cho các gia đình chăm sóc.</item>
+        <item>Cách đăng ký: gọi 1966, sau khi đánh giá chuyên viên sẽ cho bạn biết mỗi năm dùng được khoảng bao nhiêu.</item>
+    </string-array>
+
+    <string-array name="glossary_terms">
+        <item>Chăm sóc dài hạn 2.0</item>
+        <item>1966</item>
+        <item>Chuyên viên quản lý chăm sóc</item>
+        <item>Mức độ chăm sóc</item>
+        <item>Hạn mức</item>
+        <item>Phần tự trả</item>
+        <item>Chăm sóc tại nhà</item>
+        <item>Chăm sóc ban ngày</item>
+        <item>Nghỉ ngơi</item>
+        <item>Dụng cụ hỗ trợ</item>
+        <item>Người quản lý hồ sơ</item>
+    </string-array>
+    <string-array name="glossary_defs">
+        <item>Chương trình chăm sóc dài hạn của nhà nước Đài Loan, giúp người già cần chăm sóc và gia đình họ.</item>
+        <item>Đường dây chăm sóc dài hạn. Gọi điện là hỏi được và đăng ký đánh giá được.</item>
+        <item>Người của nhà nước, đến nhà xem tình trạng ông bà và quyết định dùng được dịch vụ nào.</item>
+        <item>Sau khi đánh giá, cho biết ông bà cần giúp nhiều hay ít. Mức càng cao, dùng được càng nhiều dịch vụ.</item>
+        <item>Số tiền tối đa nhà nước hỗ trợ mỗi tháng hoặc mỗi năm.</item>
+        <item>Nhà nước trả phần lớn, gia đình tự trả một phần nhỏ.</item>
+        <item>Nhân viên chăm sóc đến nhà giúp đỡ.</item>
+        <item>Ban ngày ông bà đến trung tâm, tối về nhà.</item>
+        <item>Để người chăm sóc được nghỉ, người khác chăm thay một thời gian.</item>
+        <item>Đồ dùng giúp chăm sóc, ví dụ xe lăn, nệm hơi, tay vịn.</item>
+        <item>Người sau khi đánh giá sẽ sắp xếp, liên lạc dịch vụ cho bạn. Có gì thắc mắc có thể hỏi người này.</item>
+    </string-array>
+
+    <string-array name="quiz_questions">
+        <item>Ông bà tắm, ăn, thay tã có cần người giúp không?</item>
+        <item>Đưa ông bà đi khám hoặc tập phục hồi, đi lại có khó không?</item>
+        <item>Nhà có cần xe lăn, nệm hơi, tay vịn không?</item>
+        <item>Bạn thấy rất mệt, muốn nghỉ vài tiếng hoặc vài ngày không?</item>
+    </string-array>
+
+    <string-array name="card_lines">
+        <item>✅ Dịch vụ nghỉ ngơi là dịch vụ của Chăm sóc dài hạn 2.0. Gia đình đủ điều kiện đều có thể đăng ký.</item>
+        <item>👨‍👩‍👧 Nhà có người chăm sóc vẫn được đăng ký. Không phải chỉ dành cho người già không có gia đình.</item>
+        <item>😴 Dịch vụ nghỉ ngơi giúp người chăm sóc được nghỉ. Nghỉ khỏe rồi mới chăm được lâu dài.</item>
+        <item>💛 Dùng dịch vụ nghỉ ngơi không phải lười biếng, cũng không phải bất hiếu. Đó là một phần của kế hoạch chăm sóc.</item>
+        <item>📞 Đăng ký: gọi 1966, chuyên viên sẽ đến nhà đánh giá.</item>
+    </string-array>
+</resources>

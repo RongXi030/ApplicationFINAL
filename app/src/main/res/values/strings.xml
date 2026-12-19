@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">照顧看得見</string>
+
+    <!-- 共用 -->
+    <string name="ok">好</string>
+    <string name="cancel">取消</string>
+    <string name="save">儲存</string>
+    <string name="delete">刪除</string>
+    <string name="remove">移除</string>
+    <string name="next">下一步</string>
+    <string name="back">返回</string>
+    <string name="yes">是</string>
+    <string name="no">不是</string>
+    <string name="copy">複製</string>
+    <string name="copied">已複製</string>
+    <string name="today">今天</string>
+    <string name="times">次</string>
+    <string name="language">語言</string>
+    <string name="prev_day">前一天</string>
+    <string name="next_day">後一天</string>
+    <string name="prev_week">上一週</string>
+    <string name="next_week">下一週</string>
+    <string name="a11y_speak">朗讀</string>
+    <string name="call_1966">撥打 1966</string>
+    <string name="private_only_you">只有你看得到</string>
+    <string name="tts_missing">手機沒有這個語言的語音，請到「設定 › 文字轉語音」下載。</string>
+    <string name="share_to">分享到</string>
+    <string name="share_fail">分享失敗，請再試一次</string>
+    <string name="memo_play_fail">無法播放語音備註</string>
+
+    <!-- 導覽列 -->
+    <string name="nav_record">紀錄</string>
+    <string name="nav_week">週報</string>
+    <string name="nav_schedule">班表</string>
+    <string name="nav_helper">小幫手</string>
+    <string name="nav_settings">設定</string>
+    <string name="nav_fhome">首頁</string>
+    <string name="nav_notes">交接筆記</string>
+
+    <!-- 照顧項目 -->
+    <string name="care_night">半夜起來</string>
+    <string name="care_med">餵藥</string>
+    <string name="care_feed">餵食</string>
+    <string name="care_diaper">換尿布</string>
+    <string name="care_turn">翻身</string>
+    <string name="care_bath">洗澡</string>
+    <string name="care_clinic">陪同就醫</string>
+    <string name="care_other">其他</string>
+    <string name="sub_rehab">復健</string>
+    <string name="sub_company">陪伴</string>
+    <string name="sub_clean">清潔</string>
+    <string name="sub_fall">跌倒</string>
+    <string name="sub_misc">其他</string>
+
+    <!-- S02 角色 -->
+    <string name="role_title">你是誰？</string>
+    <string name="role_sub">選一個，點一下就好。</string>
+    <string name="role_caregiver">主要照顧者</string>
+    <string name="role_caregiver_desc">每天照顧長輩的人。建立照顧群組，邀請家人加入。</string>
+    <string name="role_family">我是家人，我有邀請碼</string>
+    <string name="role_family_short">家人</string>
+    <string name="role_family_desc">用照顧者給你的 6 碼邀請碼加入，不用填個人資料。</string>
+    <string name="role_elder_q">你照顧的長輩，怎麼稱呼？</string>
+    <string name="role_self_q">家人怎麼稱呼你？</string>
+    <string name="role_fam_self_q">照顧者怎麼稱呼你？</string>
+    <string name="role_custom_hint">或自己輸入（可不填）</string>
+    <string name="role_caregiver_default">主要照顧者</string>
+    <string name="role_create">建立照顧群組</string>
+    <string name="role_code_q">輸入 6 碼邀請碼</string>
+    <string name="role_paste">從 LINE 貼上</string>
+    <string name="role_paste_none">剪貼簿裡沒有 6 碼數字</string>
+    <string name="role_join">加入</string>
+    <string name="role_code_bad">邀請碼不對或已過期</string>
+    <string name="role_need_name">請選一個稱呼</string>
+    <string name="role_joined">已加入「%1$s」的照顧群組</string>
+    <string name="role_no_group">示範版的所有成員在同一支手機上。請先由主要照顧者建立群組，再到「群組成員」用邀請碼加入家人。</string>
+    <string name="role_demo_note">示範版：家人加入後會切換成家人身分，可到「設定 › 切換使用者」換回照顧者。</string>
+
+    <!-- S03/S04 首頁 -->
+    <string name="home_elder">照顧%1$s</string>
+    <string name="home_today_count">今天已記錄 %1$d 次</string>
+    <string name="home_hint">點一下就記錄，不用打字。按錯了，10 秒內可以撤銷。</string>
+    <string name="home_night_mode">夜間模式</string>
+    <string name="home_more">更多</string>
+    <string name="home_less">收起</string>
+    <string name="home_recorded">今天第 %1$d 次</string>
+    <string name="home_recorded_night">今晚第 %1$d 次</string>
+    <string name="home_undo">撤銷 %1$d</string>
+    <string name="home_undone">已撤銷</string>
+
+    <!-- S05 其他 -->
+    <string name="other_title">其他照顧</string>
+    <string name="other_memo">按住錄語音備註</string>
+    <string name="other_memo_recording">錄音中，放開結束</string>
+    <string name="other_memo_hint">（選用）先錄一段話，再點上面的項目。</string>
+    <string name="other_memo_done">已錄 %1$d 秒，請點上面的項目</string>
+    <string name="other_memo_fail">無法錄音</string>
+
+    <!-- S06 今日紀錄 -->
+    <string name="today_title">今日紀錄</string>
+    <string name="today_total">共 %1$d 筆</string>
+    <string name="today_empty">這天還沒有紀錄。</string>
+    <string name="today_more">更多選項</string>
+    <string name="today_change_time">改時間</string>
+    <string name="today_delete_q">要刪除 %2$s 的「%1$s」嗎？</string>
+    <string name="today_future">不能改成未來的時間</string>
+    <string name="today_readonly">過去的紀錄只能查看，不能修改。</string>
+
+    <!-- S13 疲勞提醒 -->
+    <string name="fatigue_dismiss">知道了</string>
+    <string name="fatigue_msg_night">這 7 天你每晚都起來 2 次以上。你可以考慮喘息服務，讓別人幫你顧幾天。</string>
+    <string name="fatigue_msg_limit">今天你已經照顧超過 %1$d 次了，辛苦了。你可以考慮喘息服務，讓別人幫你顧一下。</string>
+    <string name="fatigue_see_respite">看看喘息服務</string>
+
+    <!-- S07 週報 -->
+    <string name="week_title">照顧週報</string>
+    <string name="week_current">本週（進行中）</string>
+    <string name="week_last">上週週報</string>
+    <string name="week_total_title">這週照顧%1$s一共</string>
+    <string name="week_night_summary">🌙 半夜起來 %1$d 次</string>
+    <string name="week_vs_prev">和前一週比</string>
+    <string name="week_items">各項照顧次數</string>
+    <string name="week_items_hint">▲▼ 是和前一週比較。點一列可看每天的次數。</string>
+    <string name="week_nights">每晚半夜起來次數</string>
+    <string name="week_no_compare">週報只顯示照顧量，不比較家人之間誰做得多或少。</string>
+    <string name="week_share_line">分享週報到 LINE</string>
+    <string name="week_share_q">要把這份週報做成圖片，分享到 LINE 嗎？</string>
+    <string name="week_history">過去 8 週的週報</string>
+    <string name="week_hist_item">共 %1$d 次</string>
+    <string name="week_daily_title">%1$s：每天次數</string>
+    <string name="week_card_title">%1$s的照顧週報</string>
+    <string name="week_card_total">這週一共照顧 %1$d 次</string>
+    <string name="week_speak_intro">%1$s 到 %2$s，%3$s這週一共被照顧了 %4$d 次。</string>
+    <string name="week_speak_item">%1$s %2$d 次，</string>
+    <string name="week_speak_night">有 %1$d 個晚上半夜起來，共 %2$d 次。</string>
+    <string name="week_speak_more">比前一週多了 %1$d 次。</string>
+    <string name="week_speak_less">比前一週少了 %1$d 次。</string>
+    <string name="week_speak_same">和前一週差不多。</string>
+
+    <!-- S08 群組 -->
+    <string name="group_title">家人群組</string>
+    <string name="group_code_label">邀請碼</string>
+    <string name="group_code_expiry">有效到 %1$s</string>
+    <string name="group_code_expired">邀請碼已過期</string>
+    <string name="group_generate">產生邀請碼</string>
+    <string name="group_share_line">分享到 LINE</string>
+    <string name="group_share_q">要把邀請碼分享給家人嗎？</string>
+    <string name="group_invite_text">我在用「照顧看得見」記錄照顧%1$s的事。請下載 App，選「我是家人」，輸入邀請碼：%2$s（7 天內有效）</string>
+    <string name="group_regenerate">重新產生（舊碼會失效）</string>
+    <string name="group_regenerate_q">重新產生後，舊的邀請碼會馬上失效。要繼續嗎？</string>
+    <string name="group_privacy_note">家人看得到：週報、照顧總量、班表、交接筆記。\n家人看不到：你的小幫手（長照查詢）和疲勞提醒。</string>
+    <string name="group_members">群組成員</string>
+    <string name="group_no_members">還沒有家人加入。</string>
+    <string name="group_remove_q">要把「%1$s」移出群組嗎？他認領的時段會變回等待認領。</string>
+
+    <!-- 班表 -->
+    <string name="sched_title">照顧班表</string>
+    <string name="sched_week">週</string>
+    <string name="sched_month">月</string>
+    <string name="sched_need_help">需要人手</string>
+    <string name="sched_hint_cg">按「需要人手」發布你需要幫忙的時段，家人可以一鍵認領。</string>
+    <string name="sched_hint_fam">點灰色的時段，按「我來顧」就能認領。</string>
+    <string name="legend_claimed">已認領</string>
+    <string name="legend_done">已完成</string>
+    <string name="period_morning">上午</string>
+    <string name="period_afternoon">下午</string>
+    <string name="period_evening">晚上</string>
+    <string name="period_full">全天</string>
+    <string name="slot_pending">等待認領</string>
+    <string name="slot_claimed">%1$s 認領了</string>
+    <string name="slot_done">已完成（%1$s）</string>
+    <string name="slot_expired">已過期，沒有人認領</string>
+
+    <!-- S10 發布 -->
+    <string name="pub_title">發布「需要人手」</string>
+    <string name="pub_dates">哪幾天？</string>
+    <string name="pub_dates_hint">可以選很多天</string>
+    <string name="pub_period">什麼時段？</string>
+    <string name="pub_period_hint">上午 8–12 點、下午 1–6 點、晚上 6–10 點、全天 8 點–晚上 8 點</string>
+    <string name="pub_repeat">每週重複</string>
+    <string name="pub_repeat_hint">開啟後，每週同一天、同一時段會自動發布。</string>
+    <string name="pub_with_notes">附上交接筆記</string>
+    <string name="pub_publish">發布</string>
+    <string name="pub_need_date">請先選日期</string>
+    <string name="pub_confirm">要通知群組的家人，這些時段需要人手嗎？\n%1$s</string>
+    <string name="pub_exists">這些時段已經發布過了</string>
+    <string name="pub_done">已發布，家人會收到通知</string>
+
+    <!-- S11 家人首頁 -->
+    <string name="fam_title">%1$s，你好</string>
+    <string name="fam_week_card">這週照顧%1$s</string>
+    <string name="fam_see_report">看完整週報</string>
+    <string name="fam_pending">需要人手的時段</string>
+    <string name="fam_no_pending">目前沒有需要人手的時段。</string>
+    <string name="fam_mine">我認領的時段</string>
+    <string name="fam_no_mine">你還沒有認領時段。</string>
+    <string name="fam_shared_card">照顧者分享了一張說明卡</string>
+    <string name="fam_shared_card_sub">喘息服務是什麼？點開看看</string>
+
+    <!-- S12 時段詳情 -->
+    <string name="slot_title">時段詳情</string>
+    <string name="slot_weekly">每週重複</string>
+    <string name="slot_claim">我來顧</string>
+    <string name="slot_claimed_toast">已認領，前一天會提醒你</string>
+    <string name="slot_taken">這個時段已經有人認領了</string>
+    <string name="slot_cancel_claim">取消認領</string>
+    <string name="slot_cancel_q">確定要取消嗎？照顧者會收到通知。</string>
+    <string name="slot_cancel_locked">不到 24 小時了，不能在 App 取消，請直接聯絡照顧者。</string>
+    <string name="slot_view_notes">查看交接筆記</string>
+    <string name="slot_add_calendar">加入手機行事曆</string>
+    <string name="slot_remind">再提醒群組一次</string>
+    <string name="slot_remind_q">要再提醒群組的家人一次嗎？（每個時段只能提醒一次）</string>
+    <string name="slot_reminded">已再提醒群組</string>
+    <string name="slot_already_reminded">已經再提醒過群組了。</string>
+    <string name="slot_delete">刪除時段</string>
+    <string name="slot_delete_q">確定要刪除這個時段嗎？已認領的家人會收到通知。</string>
+    <string name="slot_delete_one">只刪除這一次</string>
+    <string name="slot_delete_future">刪除這次和之後每週的</string>
+    <string name="cal_title">照顧%1$s</string>
+    <string name="cal_fail">找不到行事曆 App</string>
+
+    <!-- S14 小幫手 -->
+    <string name="helper_title">長照小幫手</string>
+    <string name="helper_intro">這裡用白話說明政府的長照服務。你在這裡看了什麼，家人都不會知道。</string>
+    <string name="helper_quiz">我適合哪些服務？</string>
+    <string name="helper_more">看詳細</string>
+    <string name="helper_glossary">看不懂的名詞</string>
+    <string name="helper_source">內容以衛福部與嘉義縣、嘉義市長期照顧管理中心最新公告為準。有問題請打 1966。</string>
+    <string name="quiz_progress">第 %1$d 題／共 %2$d 題</string>
+    <string name="quiz_result_title">參考方向</string>
+    <string name="quiz_result_intro">你可以先了解這些服務：</string>
+    <string name="quiz_none">目前看起來還不急，但隨時都可以打 1966 問問看。</string>
+    <string name="quiz_disclaimer">這只是參考，不是資格判定。實際可以用哪些服務，由照管專員到家評估。</string>
+
+    <!-- S15 服務詳情 -->
+    <string name="detail_read_all">全部朗讀</string>
+    <string name="detail_family_ok">有家人照顧，也可以申請</string>
+    <string name="detail_assess">實際資格由照管專員評估</string>
+    <string name="detail_share_family">分享說明卡給家人</string>
+    <string name="detail_share_note">只會分享一般說明卡，不會透露你看了哪些內容。</string>
+
+    <!-- M08 說明卡 -->
+    <string name="card_title">喘息服務，大家都可以用</string>
+    <string name="card_subtitle">政府長照 2.0 的服務</string>
+    <string name="card_footer">資料來源：衛福部長照 2.0｜實際資格由照管專員評估</string>
+    <string name="card_share_who">要分享給誰？</string>
+    <string name="card_share_line">用 LINE 分享圖卡</string>
+    <string name="card_share_group">分享到 App 家人群組</string>
+    <string name="card_group_q">要把喘息服務說明卡分享給群組的家人嗎？</string>
+    <string name="card_sent">已分享給家人</string>
+
+    <!-- S17 交接筆記 -->
+    <string name="notes_title">交接筆記</string>
+    <string name="notes_intro_cg">寫下照顧%1$s要注意的事，接手的家人就知道怎麼顧。</string>
+    <string name="notes_intro_fam">照顧%1$s要注意的事。接手前先看一下。</string>
+    <string name="notes_empty">還沒有交接筆記。</string>
+    <string name="notes_add">新增</string>
+    <string name="notes_edit">編輯</string>
+    <string name="notes_pick">勾選常用句子：</string>
+    <string name="notes_extra_hint">其他補充（可不填）</string>
+    <string name="notes_need">請至少勾選一句</string>
+    <string name="notes_delete_q">要刪除這則筆記嗎？</string>
+
+    <!-- S16 設定 -->
+    <string name="set_me">目前身分：%1$s（%2$s）</string>
+    <string name="set_font">字體大小</string>
+    <string name="set_night">夜間模式時段</string>
+    <string name="set_limit">單日照顧上限</string>
+    <string name="set_limit_hint">一天記錄超過這個次數時，只有你會收到疲勞提醒。</string>
+    <string name="set_limit_value">%1$d 次</string>
+    <string name="set_fatigue">疲勞提醒</string>
+    <string name="set_lock">私人區上鎖（4 位數密碼）</string>
+    <string name="set_bio">也可以用指紋解鎖</string>
+    <string name="set_elder">長輩稱呼</string>
+    <string name="set_notif">通知</string>
+    <string name="set_notif_weekly">週報</string>
+    <string name="set_notif_claim">有人認領／取消</string>
+    <string name="set_notif_schedule">班表提醒</string>
+    <string name="set_leave_cg">登出並刪除照顧群組</string>
+    <string name="set_leave_cg_q">這會刪除這支手機上所有的照顧紀錄、班表和家人成員，不能復原。確定嗎？</string>
+    <string name="set_leave_fam">離開群組</string>
+    <string name="set_leave_fam_q">確定要離開照顧群組嗎？你認領的時段會變回等待認領。</string>
+    <string name="set_version">照顧看得見 v1.0（示範版）・資料只存在這支手機</string>
+    <string name="demo_title">示範功能</string>
+    <string name="demo_note">示範版的所有成員都在同一支手機，可以切換身分看看家人端畫面。</string>
+    <string name="demo_switch">切換使用者</string>
+    <string name="demo_current">目前</string>
+    <string name="demo_join">在這支手機加入家人（示範）</string>
+    <string name="demo_join_note">示範版沒有雲端同步。可以在這支手機用邀請碼加入家人，再到「設定 › 切換使用者」切換身分。</string>
+    <string name="demo_sample">產生兩週範例紀錄</string>
+    <string name="demo_sample_q">要產生過去兩週的範例照顧紀錄嗎？（方便展示週報和疲勞提醒）</string>
+    <string name="demo_sample_done">已產生範例紀錄</string>
+
+    <!-- 上鎖 -->
+    <string name="lock_title">輸入私人區密碼</string>
+    <string name="lock_use_pin">用密碼</string>
+    <string name="lock_wrong">密碼不對</string>
+    <string name="lock_locked">私人區已上鎖</string>
+    <string name="lock_unlock">解鎖</string>
+    <string name="lock_set_title">設定 4 位數密碼</string>
+    <string name="lock_set_msg">開啟小幫手前需要輸入這組密碼。</string>
+    <string name="lock_need4">請輸入 4 位數</string>
+    <string name="lock_again">再輸入一次</string>
+    <string name="lock_mismatch">兩次不一樣，請再輸入</string>
+    <string name="lock_set_done">已上鎖</string>
+
+    <!-- 推播 -->
+    <string name="ch_group">照顧群組通知</string>
+    <string name="ch_private">私人提醒</string>
+    <string name="notif_to">給 %1$s</string>
+    <string name="notif_weekly">上週的照顧週報出來了，點開看看</string>
+    <string name="notif_need_help">%1$s %2$s需要有人幫忙顧，你可以嗎？</string>
+    <string name="notif_claimed">%1$s認領了%2$s</string>
+    <string name="notif_day_before">明天是你顧的日子：%1$s</string>
+    <string name="notif_day_before_notes">，記得看交接筆記</string>
+    <string name="notif_remind">%1$s還沒有人能顧，有人可以幫忙嗎？</string>
+    <string name="notif_cancel">%1$s的時段目前沒有人顧了</string>
+    <string name="notif_slot_deleted">%1$s的時段已取消，不用過去了</string>
+    <string name="notif_card">照顧者分享了一張說明卡給你</string>
+    <string name="notif_private">你有一則新提醒</string>
+
+    <!-- 雲端同步 -->
+    <string name="need_network">需要網路連線，請稍後再試。</string>
+    <string name="role_joining">加入中…</string>
+    <string name="sync_on">雲端同步中，家人的手機會看到一樣的資料</string>
+    <string name="sync_pending">正在連上雲端…（需要網路）</string>
+    <string name="sync_off">單機示範版：資料只存在這支手機</string>
+    <string name="group_cloud_note">請家人在自己的手機下載 App，選「我是家人，我有邀請碼」，輸入上面的 6 碼。</string>
+</resources>

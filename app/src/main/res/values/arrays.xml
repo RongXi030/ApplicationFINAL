@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="weekdays">
+        <item>週一</item><item>週二</item><item>週三</item><item>週四</item><item>週五</item><item>週六</item><item>週日</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>一</item><item>二</item><item>三</item><item>四</item><item>五</item><item>六</item><item>日</item>
+    </string-array>
+    <string-array name="font_sizes">
+        <item>標準</item><item>大</item><item>特大</item>
+    </string-array>
+    <string-array name="elder_names">
+        <item>媽媽</item><item>爸爸</item><item>公公</item><item>婆婆</item><item>阿嬤</item><item>阿公</item>
+    </string-array>
+    <string-array name="caregiver_names">
+        <item>兒子</item><item>女兒</item><item>媳婦</item><item>太太</item><item>先生</item>
+    </string-array>
+    <string-array name="family_names">
+        <item>妹妹</item><item>姊姊</item><item>哥哥</item><item>弟弟</item><item>先生</item><item>太太</item><item>兒子</item><item>女兒</item><item>孫子</item>
+    </string-array>
+    <string-array name="note_categories">
+        <item>習慣</item><item>用藥</item><item>注意事項</item>
+    </string-array>
+
+    <!-- 交接筆記範本句 -->
+    <string-array name="tpl_habit">
+        <item>早上習慣先喝溫水</item>
+        <item>喜歡聽台語老歌</item>
+        <item>午睡大約一小時</item>
+        <item>怕冷，要多蓋被子</item>
+        <item>晚上容易躁動，要陪他說話</item>
+        <item>喜歡有人陪著散步</item>
+    </string-array>
+    <string-array name="tpl_med">
+        <item>早餐後吃血壓藥</item>
+        <item>晚餐後吃睡前的藥</item>
+        <item>藥放在冰箱旁的藥盒</item>
+        <item>藥要磨碎拌在粥裡</item>
+        <item>不要自己加藥或停藥</item>
+    </string-array>
+    <string-array name="tpl_caution">
+        <item>會想開門出去，門要鎖好</item>
+        <item>瓦斯用完要關總開關</item>
+        <item>吞嚥不好，食物要切小塊</item>
+        <item>大約每 2 小時翻身一次</item>
+        <item>右邊不能動，扶的時候扶左邊</item>
+        <item>跌倒或發燒請馬上打給我</item>
+    </string-array>
+
+    <!-- 長照四大類服務（需再與衛福部最新資料核對，並請照管專員確認） -->
+    <string-array name="service_names">
+        <item>照顧及專業服務</item>
+        <item>交通接送服務</item>
+        <item>輔具及居家無障礙</item>
+        <item>喘息服務</item>
+    </string-array>
+    <string-array name="service_short">
+        <item>有人到家裡幫忙洗澡、餵飯、翻身，或白天到日照中心。</item>
+        <item>帶長輩去看醫生、去復健，有車可以接送。</item>
+        <item>輪椅、氣墊床、扶手、浴室防滑，政府補助一部分。</item>
+        <item>讓照顧的人休息幾個小時或幾天，別人來幫你顧。</item>
+    </string-array>
+    <string-array name="service0_paras">
+        <item>居家服務：居服員到家裡，幫長輩洗澡、餵飯、換尿布、翻身、陪同散步或就醫。</item>
+        <item>日間照顧：長輩白天到日照中心，有人陪、有活動、有午餐，晚上再回家。</item>
+        <item>家庭托顧：長輩白天到照顧服務員的家裡，由他照顧，人數比較少。</item>
+        <item>專業服務：復健師、護理師、營養師等專業人員到家裡，教你怎麼照顧比較省力。</item>
+        <item>費用：政府補助大部分，家裡依經濟狀況付一小部分。</item>
+        <item>怎麼申請：打 1966，照管專員會到家裡評估，再一起決定照顧計畫。</item>
+    </string-array>
+    <string-array name="service1_paras">
+        <item>交通接送：帶長輩去醫院看病、回診、去復健時，可以申請車子接送。</item>
+        <item>適合：長輩行動不方便、坐輪椅，或家裡沒有人能開車接送。</item>
+        <item>費用：政府補助一部分，依距離和家裡經濟狀況，自己付一部分。</item>
+        <item>怎麼申請：打 1966，照管專員評估後安排。</item>
+    </string-array>
+    <string-array name="service2_paras">
+        <item>輔具：像輪椅、助行器、氣墊床、移位機、便盆椅，可以租或買，政府補助一部分。</item>
+        <item>居家無障礙：像浴室扶手、防滑地板、斜坡板，讓長輩在家比較安全，照顧的人也比較不會受傷。</item>
+        <item>好處：翻身、移位比較省力，可以減少照顧者扭傷腰。</item>
+        <item>怎麼申請：打 1966，照管專員或輔具中心人員會到家裡看需要什麼。</item>
+    </string-array>
+    <string-array name="service3_paras">
+        <item>喘息服務：讓照顧的人可以休息。休息好了，才能照顧得更久。</item>
+        <item>居家喘息：有人到家裡，代替你照顧長輩幾個小時。</item>
+        <item>日照喘息：長輩白天到日照中心，你可以休息或處理自己的事。</item>
+        <item>機構喘息：長輩短期住到照顧機構幾天，你可以好好睡、去看醫生，甚至回老家。</item>
+        <item>使用喘息服務不是偷懶，也不是不孝，是政府給照顧家庭的服務。</item>
+        <item>怎麼申請：打 1966，照管專員評估後，會告訴你一年大約可以用多少。</item>
+    </string-array>
+
+    <!-- 術語小辭典 -->
+    <string-array name="glossary_terms">
+        <item>長照 2.0</item>
+        <item>1966</item>
+        <item>照管專員</item>
+        <item>長照等級</item>
+        <item>額度</item>
+        <item>部分負擔</item>
+        <item>居服</item>
+        <item>日照</item>
+        <item>喘息</item>
+        <item>輔具</item>
+        <item>個管師</item>
+    </string-array>
+    <string-array name="glossary_defs">
+        <item>政府的長期照顧計畫，幫助需要照顧的長輩和他們的家人。</item>
+        <item>長照專線。打電話就可以問長照、申請評估。</item>
+        <item>政府派來的人，會到家裡看長輩的狀況，決定可以用哪些服務。</item>
+        <item>評估後長輩需要多少幫忙的程度，等級越高，可以用的服務越多。</item>
+        <item>政府每個月或每年補助的金額上限，在這個範圍內使用服務。</item>
+        <item>政府補助大部分，家裡自己付的那一小部分。</item>
+        <item>居家服務。居服員到家裡幫忙照顧。</item>
+        <item>日間照顧。長輩白天去日照中心，晚上回家。</item>
+        <item>喘息服務。讓照顧的人休息，別人代替照顧一段時間。</item>
+        <item>幫助照顧的工具，例如輪椅、氣墊床、扶手。</item>
+        <item>個案管理師。評估後幫你安排、聯絡服務的人，有問題可以找他。</item>
+    </string-array>
+
+    <!-- 我適合哪些服務？（順序對應四大類） -->
+    <string-array name="quiz_questions">
+        <item>長輩洗澡、吃飯、換尿布，需要有人幫忙嗎？</item>
+        <item>帶長輩去看醫生或復健，交通很不方便嗎？</item>
+        <item>家裡需要輪椅、氣墊床、扶手這些東西嗎？</item>
+        <item>你覺得很累，想要休息幾個小時或幾天嗎？</item>
+    </string-array>
+
+    <!-- 喘息服務說明卡 -->
+    <string-array name="card_lines">
+        <item>✅ 喘息服務是政府長照 2.0 提供的服務，符合資格的家庭都可以申請。</item>
+        <item>👨‍👩‍👧 家裡有人照顧，也可以申請。它不是只給「沒有家人」的長輩用的。</item>
+        <item>😴 喘息服務讓照顧的人可以休息。休息好了，才能照顧得更久。</item>
+        <item>💛 使用喘息服務不是偷懶，也不是不孝，是照顧計畫的一部分。</item>
+        <item>📞 申請：撥打 1966 長照專線，由照管專員到家評估。</item>
+    </string-array>
+</resources>
