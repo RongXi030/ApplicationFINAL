@@ -34,7 +34,7 @@ public class Db extends SQLiteOpenHelper {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private Db(Context c) {
-        super(c, "care.db", null, 2);
+        super(c, "care.db", null, 3);
         app = c;
     }
 
@@ -61,7 +61,7 @@ public class Db extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase d) {
         d.execSQL("CREATE TABLE users(id INTEGER PRIMARY KEY, nickname TEXT, role TEXT, created INTEGER, lang TEXT, auth_uid TEXT)");
-        d.execSQL("CREATE TABLE grp(id INTEGER PRIMARY KEY AUTOINCREMENT, elder TEXT, caregiver_id INTEGER, code TEXT, code_expiry INTEGER)");
+        d.execSQL("CREATE TABLE grp(id INTEGER PRIMARY KEY AUTOINCREMENT, elder TEXT, caregiver_id INTEGER, code TEXT, code_expiry INTEGER, routine TEXT)");
         d.execSQL("CREATE TABLE records(id INTEGER PRIMARY KEY, type TEXT, sub TEXT, ts INTEGER, recorder_id INTEGER, memo_path TEXT)");
         d.execSQL("CREATE INDEX idx_records_ts ON records(ts)");
         d.execSQL("CREATE TABLE slots(id INTEGER PRIMARY KEY, date TEXT, period INTEGER, series INTEGER, claimer_id INTEGER, reminded INTEGER, with_notes INTEGER, created INTEGER)");
@@ -76,6 +76,7 @@ public class Db extends SQLiteOpenHelper {
             d.execSQL("ALTER TABLE users ADD COLUMN lang TEXT");
             d.execSQL("ALTER TABLE users ADD COLUMN auth_uid TEXT");
         }
+        if (oldV < 3) d.execSQL("ALTER TABLE grp ADD COLUMN routine TEXT");
     }
 
     private void push(String table, long id, ContentValues v) {
@@ -133,8 +134,9 @@ public class Db extends SQLiteOpenHelper {
         if (!skipped(series, date)) insertSkip(series, date);
     }
 
-    public void applyRemoteGroup(String elder, long caregiverId, String code, long expiry) {
+    public void applyRemoteGroup(String elder, long caregiverId, String code, long expiry, String routine) {
         ContentValues v = new ContentValues();
+        if (routine != null) v.put("routine", routine);
         v.put("elder", elder);
         v.put("caregiver_id", caregiverId);
         v.put("code", code);
@@ -269,6 +271,20 @@ public class Db extends SQLiteOpenHelper {
         Sync.get(app).pushGroup();
     }
 
+    /** 每日例行設定（JSON，見 Routine）；null 表示還沒設定過，用預設值。 */
+    public String routineJson() {
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT routine FROM grp LIMIT 1", null)) {
+            return c.moveToFirst() ? c.getString(0) : null;
+        }
+    }
+
+    public void setRoutine(String json) {
+        ContentValues v = new ContentValues();
+        v.put("routine", json);
+        getWritableDatabase().update("grp", v, null, null);
+        Sync.get(app).pushGroup();
+    }
+
     private static String randomCode() {
         return String.format(Locale.US, "%06d", RANDOM.nextInt(1_000_000));
     }
@@ -311,12 +327,32 @@ public class Db extends SQLiteOpenHelper {
         local.put("memo_path", memoPath);
         getWritableDatabase().insert("records", null, local);
         push("records", id, v);
+        if (memoPath != null) Sync.get(app).pushMemo(id, ts, memoPath);
         return id;
     }
 
     public void deleteRecord(long id) {
+        Models.CareRecord r = record(id);
         getWritableDatabase().delete("records", "id=?", new String[]{"" + id});
         pushDelete("records", id);
+        if (r != null && r.memoPath != null) {
+            //noinspection ResultOfMethodCallIgnored
+            new java.io.File(r.memoPath).delete();
+            pushDelete("memos", id);
+        }
+    }
+
+    /** 這筆紀錄在本機已經有語音備註檔。 */
+    public boolean hasMemoFile(long id) {
+        Models.CareRecord r = record(id);
+        return r != null && r.memoPath != null && new java.io.File(r.memoPath).isFile();
+    }
+
+    /** 從雲端下載語音備註後記下本機路徑（本機欄位，不上傳）。紀錄還沒同步到時回傳 false。 */
+    public boolean setMemoPath(long id, String path) {
+        ContentValues v = new ContentValues();
+        v.put("memo_path", path);
+        return getWritableDatabase().update("records", v, "id=?", new String[]{"" + id}) > 0;
     }
 
     public void updateRecordTime(long id, long ts) {
@@ -353,6 +389,13 @@ public class Db extends SQLiteOpenHelper {
         try (Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM records WHERE type=? AND ts>=? AND ts<?",
                 new String[]{type, "" + from, "" + to})) {
             return c.moveToFirst() ? c.getInt(0) : 0;
+        }
+    }
+
+    /** 某項目最近一次紀錄的時間；沒有則回傳 0。 */
+    public long lastTs(String type) {
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT MAX(ts) FROM records WHERE type=?", new String[]{type})) {
+            return c.moveToFirst() ? c.getLong(0) : 0;
         }
     }
 

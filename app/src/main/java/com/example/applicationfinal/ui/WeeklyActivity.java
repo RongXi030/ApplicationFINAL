@@ -151,7 +151,7 @@ public class WeeklyActivity extends BaseActivity {
         String type = CareTypes.MAIN[i];
         LinearLayout row = Ui.hbox(this);
         row.setMinimumHeight(Ui.dp(this, 48));
-        TextView lbl = Ui.text(this, CareTypes.emoji(type) + " " + CareTypes.label(this, type), 17, Ui.TEXT, false);
+        TextView lbl = Ui.text(this, CareTypes.emoji(type) + " " + CareTypes.label(this, type), 18, Ui.TEXT, false);
         lbl.setMaxLines(1);
         row.addView(lbl, Ui.lp(Ui.dp(this, 120), -2));
         FrameLayout track = new FrameLayout(this);
@@ -167,9 +167,9 @@ public class WeeklyActivity extends BaseActivity {
         TextView n = Ui.text(this, String.valueOf(st.totals[i]), 19, Ui.TEXT, true);
         n.setGravity(Gravity.END);
         row.addView(n, Ui.lp(Ui.dp(this, 44), -2));
-        TextView d = delta(st.totals[i] - st.prevTotals[i], 15);
+        TextView d = delta(st.totals[i] - st.prevTotals[i], 18);
         d.setGravity(Gravity.END);
-        row.addView(d, Ui.lp(Ui.dp(this, 52), -2));
+        row.addView(d, Ui.lp(Ui.dp(this, 64), -2));
         row.setOnClickListener(v -> daily(st, i));
         row.setContentDescription(CareTypes.label(this, type) + " " + st.totals[i]);
         return row;

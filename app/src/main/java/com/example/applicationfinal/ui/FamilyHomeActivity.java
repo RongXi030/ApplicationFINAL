@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -13,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import com.example.applicationfinal.R;
 import com.example.applicationfinal.data.CareTypes;
 import com.example.applicationfinal.data.Models;
+import com.example.applicationfinal.logic.Routine;
 import com.example.applicationfinal.logic.SlotUtil;
 import com.example.applicationfinal.logic.WeekStats;
 import com.example.applicationfinal.util.DateUtil;
@@ -61,6 +63,17 @@ public class FamilyHomeActivity extends BaseActivity {
         android.view.View card = Ui.cardWith(this, Ui.WHITE, wk);
         card.setOnClickListener(v -> startActivity(new Intent(this, WeeklyActivity.class).putExtra("week", thisWeek)));
         add(p, card, 8);
+
+        // 今日進度（唯讀，FR-01-15）：只顯示已完成的格子與時間、距上次多久；不能記錄、不顯示「該做了」
+        long now = System.currentTimeMillis();
+        Routine routine = Routine.parse(db.routineJson());
+        add(p, TodayProgress.grid(this, routine, TodayProgress.compute(db, routine, now), true, null, null), 12);
+        LinearLayout timers = Ui.hbox(this);
+        for (int i = 0; i < Routine.TIMERS.length; i++) {
+            android.view.View t = TodayProgress.timerCard(this, routine, Routine.TIMERS[i], true, null);
+            timers.addView(t, Ui.withMargins(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1), this, i == 0 ? 0 : 6, 0, i == 0 ? 6 : 0, 0));
+        }
+        add(p, timers, 8);
 
         // 照顧者分享的喘息服務說明卡（M08）
         if (db.lastShared("respite") > 0) {

@@ -37,7 +37,7 @@ public class HelperActivity extends BaseActivity {
 
     /** 私人區畫面頂部固定的「鎖頭＋只有你看得到」。 */
     static View privateBanner(BaseActivity a) {
-        TextView t = Ui.text(a, "🔒 " + a.getString(R.string.private_only_you), 17, 0xFF6B4E16, true);
+        TextView t = Ui.text(a, "🔒 " + a.getString(R.string.private_only_you), 18, 0xFF6B4E16, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(Ui.dp(a, 12), Ui.dp(a, 8), Ui.dp(a, 12), Ui.dp(a, 8));
         t.setBackgroundColor(0xFFFFF4D6);

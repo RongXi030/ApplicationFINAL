@@ -76,9 +76,10 @@ public final class Prefs {
     public static void setLastWeeklyPush(Context c, long weekStart) { app(c).edit().putLong("last_weekly_push", weekStart).apply(); }
 
     // ───────── 私人區（只存本機） ─────────
-    public static int dailyLimit(Context c) { return priv(c).getInt("daily_limit", 40); }
+    /** 單一項目的單日上限（FR-05-2）；0 表示不設上限。 */
+    public static int itemLimit(Context c, String type) { return priv(c).getInt("limit_" + type, 0); }
 
-    public static void setDailyLimit(Context c, int v) { priv(c).edit().putInt("daily_limit", v).apply(); }
+    public static void setItemLimit(Context c, String type, int v) { priv(c).edit().putInt("limit_" + type, v).apply(); }
 
     public static boolean fatigueOn(Context c) { return priv(c).getBoolean("fatigue_on", true); }
 

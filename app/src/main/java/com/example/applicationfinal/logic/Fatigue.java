@@ -32,10 +32,22 @@ public final class Fatigue {
         return true;
     }
 
-    /** 條件二：今天照顧紀錄超過照顧者自己設定的上限（FR-05-2）。 */
-    public static boolean limitCondition(Context c) {
+    /** 可以設定單日上限的項目（半夜起來另有條件一）。 */
+    public static final String[] LIMIT_ITEMS = {CareTypes.DIAPER, CareTypes.TURN, CareTypes.MED, CareTypes.FEED,
+            CareTypes.BATH, CareTypes.CLINIC, CareTypes.OTHER};
+
+    /**
+     * 條件二：單一項目今天的次數超過照顧者替該項目設定的上限（FR-05-2）。
+     * 不把不同項目加總。回傳超過的項目；都沒超過回傳 null。
+     */
+    public static String overLimitItem(Context c) {
         long today = DateUtil.dayStart(System.currentTimeMillis());
-        return Db.get(c).count(today, DateUtil.addDays(today, 1)) > Prefs.dailyLimit(c);
+        Db db = Db.get(c);
+        for (String t : LIMIT_ITEMS) {
+            int lim = Prefs.itemLimit(c, t);
+            if (lim > 0 && db.count(t, today, DateUtil.addDays(today, 1)) > lim) return t;
+        }
+        return null;
     }
 
     /** 首頁要顯示的提醒種類；沒有則回傳 null。 */
@@ -43,7 +55,7 @@ public final class Fatigue {
         if (!Prefs.fatigueOn(c)) return null;
         long now = System.currentTimeMillis();
         if (now >= Prefs.dismissedUntil(c, NIGHT) && nightCondition(c)) return NIGHT;
-        if (now >= Prefs.dismissedUntil(c, LIMIT) && limitCondition(c)) return LIMIT;
+        if (now >= Prefs.dismissedUntil(c, LIMIT) && overLimitItem(c) != null) return LIMIT;
         return null;
     }
 

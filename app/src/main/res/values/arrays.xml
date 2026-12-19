@@ -133,4 +133,7 @@
         <item>💛 使用喘息服務不是偷懶，也不是不孝，是照顧計畫的一部分。</item>
         <item>📞 申請：撥打 1966 長照專線，由照管專員到家評估。</item>
     </string-array>
+    <string-array name="routine_slots">
+        <item>早上</item><item>中午</item><item>晚上</item><item>睡前</item>
+    </string-array>
 </resources>

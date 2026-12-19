@@ -7,12 +7,13 @@
 
 | 模組 | 內容 | 程式 |
 |---|---|---|
-| M01 一鍵照顧紀錄 | 8 個大按鈕、半夜起來固定最上方、10 秒撤銷、今日次數小標、震動回饋、「其他」選單＋語音備註、今日時間軸（改時間／刪除） | `HomeActivity`、`TodayActivity` |
-| M01 夜間模式 | 22:00–06:00（可調）自動切換深色放大畫面，按鈕集中在拇指區 | `HomeActivity.renderNight()` |
+| M01 一鍵照顧紀錄 | 半夜起來固定最上方（白天顯示昨晚幾次）、10 秒撤銷、震動回饋、「其他」選單＋語音備註（錄音檔同步到雲端）、今日時間軸（改時間／刪除） | `HomeActivity`、`TodayActivity` |
+| M01 今日進度 | 定時項目進度格（綠＝完成顯示時間、橘＝該做了、灰＝還沒到）、換尿布／翻身計時卡（超過間隔變橘）、每日例行設定（勾選項目與時段）；家人端唯讀、不顯示橘色 | `TodayProgress`、`Routine`、`RoutineActivity` |
+| M01 夜間模式 | 22:00–06:00（可調）自動切換深色放大畫面，按鈕集中在拇指區，不顯示次數（FR-01-14） | `HomeActivity.renderNight()` |
 | M02 週報 | 預設上週、各項次數長條圖（點開看每日）、每晚半夜起來折線圖、與前週比較、朗讀、中／越切換、分享 LINE 圖片、過去 8 週；不比較家人誰做得多 | `WeeklyActivity`、`WeekStats` |
 | M03 家人群組 | 6 碼邀請碼（7 天到期、重新產生舊碼失效）、LINE 分享、成員移除；家人只需選稱呼 | `GroupActivity`、`RoleActivity` |
 | M04 班表 | 週／月檢視、發布需要人手（多日期＋時段、每週重複）、一鍵認領、前一天 20:00 提醒、3 天內無人認領可再提醒一次、24 小時前可取消、加入手機行事曆 | `ScheduleActivity`、`PublishSlotActivity`、`SlotDetailActivity` |
-| M05 疲勞提醒 | 連續 7 晚 ≥2 次半夜起來，或單日超過自訂上限；只對照顧者顯示、推播內容只寫「你有一則新提醒」、知道了 3 天不再提醒 | `Fatigue`、`HomeActivity.fatigueCard()` |
+| M05 疲勞提醒 | 連續 7 晚 ≥2 次半夜起來，或單一項目單日超過該項目的自訂上限（不加總）；只對照顧者顯示、推播內容只寫「你有一則新提醒」、知道了 3 天不再提醒 | `Fatigue`、`HomeActivity.fatigueCard()` |
 | M06 私人長照小幫手 | 四大類服務白話說明＋逐段朗讀、「我適合哪些服務？」問答、術語小辭典、一鍵撥 1966、4 位數密碼／指紋上鎖 | `HelperActivity`、`ServiceDetailActivity`、`PrivateLock` |
 | M07 多語與語音 | 中文／越南文（每人各自選）、手機內建 TTS 朗讀、圖示＋短字按鈕 | `res/values`、`res/values-vi`、`Tts` |
 | M08 喘息服務說明卡（Should） | 以 LINE 圖卡或 App 群組分享給家人 | `RespiteCard` |

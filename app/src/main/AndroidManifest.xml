@@ -49,6 +49,7 @@
         <activity android:name=".ui.ServiceDetailActivity" />
         <activity android:name=".ui.SettingsActivity" />
         <activity android:name=".ui.HandoverActivity" />
+        <activity android:name=".ui.RoutineActivity" />
 
         <receiver
             android:name=".notify.ReminderReceiver"

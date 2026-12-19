@@ -128,4 +128,7 @@
         <item>💛 Dùng dịch vụ nghỉ ngơi không phải lười biếng, cũng không phải bất hiếu. Đó là một phần của kế hoạch chăm sóc.</item>
         <item>📞 Đăng ký: gọi 1966, chuyên viên sẽ đến nhà đánh giá.</item>
     </string-array>
+    <string-array name="routine_slots">
+        <item>Sáng</item><item>Trưa</item><item>Tối</item><item>Trước ngủ</item>
+    </string-array>
 </resources>

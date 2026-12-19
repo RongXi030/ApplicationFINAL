@@ -43,17 +43,24 @@ public class PublishSlotActivity extends BaseActivity {
         g.setColumnCount(7);
         String[] wk = getResources().getStringArray(R.array.weekdays_short);
         for (String w : wk) {
-            TextView t = Ui.text(this, w, 15, Ui.SUB, true);
+            TextView t = Ui.text(this, w, 18, Ui.SUB, true);
             t.setGravity(Gravity.CENTER);
             g.addView(t, cellLp());
         }
         long today = DateUtil.dayStart(System.currentTimeMillis());
         long first = DateUtil.weekStart(today);
+        // 7 欄放不下 18sp 的「月/日」，格子只寫日，月份範圍寫在上方
+        add(p, Ui.body(this, DateUtil.md(first) + " – " + DateUtil.md(DateUtil.addDays(first, 34))), 6);
         for (int i = 0; i < 35; i++) {
             long d = DateUtil.addDays(first, i);
             String iso = DateUtil.iso(d);
             boolean past = d < today;
-            TextView cell = Ui.text(this, DateUtil.md(d), 15, past ? Ui.LINE : Ui.TEXT, false);
+            String md = DateUtil.md(d);
+            String day = md.substring(md.indexOf('/') + 1);
+            // 每月 1 日標出月份，跨月時看得出來
+            TextView cell = Ui.text(this, "1".equals(day) ? md : day, 18, past ? Ui.LINE : Ui.TEXT, false);
+            cell.setMaxLines(1);
+            cell.setContentDescription(md);
             cell.setGravity(Gravity.CENTER);
             cell.setMinHeight(Ui.dp(this, 52));
             cell.setBackground(Ui.rounded(Ui.WHITE, Ui.dp(this, 10)));

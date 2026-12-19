@@ -3,6 +3,7 @@ package com.example.applicationfinal.ui;
 import android.app.Activity;
 import android.content.Intent;
 import android.provider.CalendarContract;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -79,11 +80,16 @@ public class SlotDetailActivity extends BaseActivity {
             } else if (s.reminded && !s.isClaimed()) {
                 add(p, Ui.sub(this, getString(R.string.slot_already_reminded)), 20);
             }
-            TextView del = Ui.flat(this, "🗑️ " + getString(R.string.slot_delete), v -> delete(s));
-            del.setTextColor(Ui.DANGER);
-            add(p, del, 24);
         }
-        setScreen(topBar(getString(R.string.slot_title), true), p, null, true);
+        // 刪除時段：照顧者，右上角（S12）
+        View[] actions = new View[0];
+        if (me.isCaregiver()) {
+            TextView del = Ui.flat(this, "🗑️ " + getString(R.string.delete), v -> delete(s));
+            del.setTextColor(Ui.DANGER);
+            del.setContentDescription(getString(R.string.slot_delete));
+            actions = new View[]{del};
+        }
+        setScreen(topBar(getString(R.string.slot_title), true, actions), p, null, true);
     }
 
     /** 家人一鍵認領（S11、S12 共用）。 */

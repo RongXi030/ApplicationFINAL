@@ -147,9 +147,10 @@ public class ScheduleActivity extends BaseActivity {
 
     private View legend() {
         LinearLayout l = Ui.hbox(this);
-        l.addView(legendItem(Ui.GRAY_SLOT, getString(R.string.slot_pending)));
-        l.addView(legendItem(Ui.GREEN_SLOT, getString(R.string.legend_claimed)));
-        l.addView(legendItem(Ui.DONE_SLOT, getString(R.string.legend_done)));
+        // 三個圖例平分寬度，字太長（越南文）時自動換行
+        l.addView(legendItem(Ui.GRAY_SLOT, getString(R.string.slot_pending)), Ui.weight(1));
+        l.addView(legendItem(Ui.GREEN_SLOT, getString(R.string.legend_claimed)), Ui.weight(1));
+        l.addView(legendItem(Ui.DONE_SLOT, getString(R.string.legend_done)), Ui.weight(1));
         return l;
     }
 
@@ -158,7 +159,10 @@ public class ScheduleActivity extends BaseActivity {
         View box = new View(this);
         box.setBackground(Ui.rounded(color, Ui.dp(this, 4)));
         i.addView(box, Ui.lp(Ui.dp(this, 18), Ui.dp(this, 18)));
-        i.addView(Ui.text(this, " " + label + "   ", 16, Ui.SUB, false));
+        i.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = Ui.text(this, label, 18, Ui.SUB, false);
+        t.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 4), 0);
+        i.addView(t, Ui.weight(1));
         return i;
     }
 
@@ -188,7 +192,7 @@ public class ScheduleActivity extends BaseActivity {
                 any = true;
                 day.addView(slotChip(s), Ui.withMargins(Ui.matchWrap(), this, 0, 6, 0, 0));
             }
-            if (!any) day.addView(Ui.text(this, "—", 16, Ui.LINE, false));
+            if (!any) day.addView(Ui.text(this, "—", 18, Ui.LINE, false));
             add(p, day, 8);
         }
     }
@@ -199,7 +203,7 @@ public class ScheduleActivity extends BaseActivity {
         chip.setBackground(Ui.rounded(slotColor(s), Ui.dp(this, 12)));
         chip.setMinimumHeight(Ui.dp(this, 52));
         chip.addView(Ui.text(this, SlotUtil.period(this, s.period) + (s.series > 0 ? " 🔁" : ""), 18, Ui.TEXT, true), Ui.weight(1));
-        chip.addView(Ui.text(this, SlotUtil.statusText(this, db, s), 17, Ui.SUB, false));
+        chip.addView(Ui.text(this, SlotUtil.statusText(this, db, s), 18, Ui.SUB, false));
         chip.setOnClickListener(v -> openSlot(s.id));
         return chip;
     }
@@ -209,7 +213,7 @@ public class ScheduleActivity extends BaseActivity {
         g.setColumnCount(7);
         String[] wk = getResources().getStringArray(R.array.weekdays_short);
         for (String w : wk) {
-            TextView t = Ui.text(this, w, 16, Ui.SUB, true);
+            TextView t = Ui.text(this, w, 18, Ui.SUB, true);
             t.setGravity(Gravity.CENTER);
             g.addView(t, cellLp());
         }
@@ -223,7 +227,7 @@ public class ScheduleActivity extends BaseActivity {
             cell.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
             cell.setMinimumHeight(Ui.dp(this, 64));
             cell.setBackground(Ui.rounded(iso.equals(todayIso) ? Ui.PRIMARY_LIGHT : Ui.WHITE, Ui.dp(this, 10)));
-            TextView num = Ui.text(this, DateUtil.md(d).split("/")[1], 17, Ui.TEXT, iso.equals(todayIso));
+            TextView num = Ui.text(this, DateUtil.md(d).split("/")[1], 18, Ui.TEXT, iso.equals(todayIso));
             num.setGravity(Gravity.CENTER);
             cell.addView(num);
             List<Models.Slot> daySlots = new ArrayList<>();

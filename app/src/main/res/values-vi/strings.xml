@@ -33,7 +33,6 @@
     <string name="nav_schedule">Lịch</string>
     <string name="nav_helper">Trợ giúp</string>
     <string name="nav_settings">Cài đặt</string>
-    <string name="nav_fhome">Trang chính</string>
     <string name="nav_notes">Ghi chú</string>
 
     <string name="care_night">Thức dậy đêm</string>
@@ -74,7 +73,6 @@
     <string name="role_demo_note">Bản thử nghiệm: sau khi người nhà vào nhóm, app sẽ chuyển sang người nhà. Vào Cài đặt › Đổi người dùng để quay lại.</string>
 
     <string name="home_elder">Chăm sóc %1$s</string>
-    <string name="home_today_count">Hôm nay đã ghi %1$d lần</string>
     <string name="home_hint">Bấm một lần là ghi lại, không cần gõ chữ. Bấm nhầm thì có 10 giây để hủy.</string>
     <string name="home_night_mode">Chế độ ban đêm</string>
     <string name="home_more">Thêm</string>
@@ -102,7 +100,7 @@
 
     <string name="fatigue_dismiss">Đã biết</string>
     <string name="fatigue_msg_night">7 ngày qua, đêm nào bạn cũng dậy 2 lần trở lên. Bạn có thể dùng dịch vụ nghỉ ngơi, để người khác chăm giúp vài ngày.</string>
-    <string name="fatigue_msg_limit">Hôm nay bạn đã chăm sóc hơn %1$d lần, vất vả rồi. Bạn có thể dùng dịch vụ nghỉ ngơi, để người khác chăm giúp một chút.</string>
+    <string name="fatigue_msg_limit">Hôm nay “%1$s” đã hơn %2$d lần, vất vả rồi. Bạn có thể dùng dịch vụ nghỉ ngơi, để người khác chăm giúp một chút.</string>
     <string name="fatigue_see_respite">Xem dịch vụ nghỉ ngơi</string>
 
     <string name="week_title">Báo cáo tuần</string>
@@ -123,6 +121,7 @@
     <string name="week_card_title">Báo cáo chăm sóc %1$s</string>
     <string name="week_card_total">Tuần này chăm sóc tổng cộng %1$d lần</string>
     <string name="week_speak_intro">Từ %1$s đến %2$s, tuần này %3$s được chăm sóc tổng cộng %4$d lần.</string>
+    <string name="speak_date">ngày %2$d tháng %1$d</string>
     <string name="week_speak_item">%1$s %2$d lần, </string>
     <string name="week_speak_night">Có %1$d đêm phải thức dậy, tổng cộng %2$d lần.</string>
     <string name="week_speak_more">Nhiều hơn tuần trước %1$d lần.</string>
@@ -247,8 +246,8 @@
     <string name="set_me">Đang dùng: %1$s (%2$s)</string>
     <string name="set_font">Cỡ chữ</string>
     <string name="set_night">Giờ chế độ ban đêm</string>
-    <string name="set_limit">Giới hạn chăm sóc mỗi ngày</string>
-    <string name="set_limit_hint">Khi một ngày ghi quá số lần này, chỉ mình bạn nhận được nhắc nhở mệt mỏi.</string>
+    <string name="set_limit">Giới hạn mỗi ngày cho từng việc</string>
+    <string name="set_limit_hint">Khi một việc làm quá số lần này, chỉ mình bạn nhận được nhắc nhở mệt mỏi. Các việc không cộng dồn. Chọn việc trước, rồi bấm cộng/trừ.</string>
     <string name="set_limit_value">%1$d lần</string>
     <string name="set_fatigue">Nhắc nhở mệt mỏi</string>
     <string name="set_lock">Khóa phần riêng (mật mã 4 số)</string>
@@ -262,7 +261,7 @@
     <string name="set_leave_cg_q">Việc này sẽ xóa hết ghi chép, lịch và người nhà trên điện thoại này, không lấy lại được. Bạn chắc chứ?</string>
     <string name="set_leave_fam">Rời nhóm</string>
     <string name="set_leave_fam_q">Bạn chắc muốn rời nhóm? Các buổi bạn đã nhận sẽ trở lại chờ người nhận.</string>
-    <string name="set_version">照顧看得見 v1.0 (bản thử nghiệm) – dữ liệu chỉ lưu trên điện thoại này</string>
+    <string name="set_version">照顧看得見 v1.5</string>
     <string name="demo_title">Chức năng thử nghiệm</string>
     <string name="demo_note">Bản thử nghiệm: mọi người dùng chung một điện thoại, có thể đổi người dùng để xem màn hình của người nhà.</string>
     <string name="demo_switch">Đổi người dùng</string>
@@ -306,4 +305,32 @@
     <string name="sync_pending">Đang kết nối… (cần mạng)</string>
     <string name="sync_off">Bản thử nghiệm: dữ liệu chỉ lưu trên điện thoại này</string>
     <string name="group_cloud_note">Người nhà tải app trên điện thoại của mình, chọn “Tôi là người nhà, tôi có mã mời” và nhập 6 số ở trên.</string>
+    <string name="prog_title">Tiến độ hôm nay</string>
+    <string name="prog_due">Đến giờ</string>
+    <string name="prog_since">Lần trước: %1$s</string>
+    <string name="prog_hm">%1$d giờ %2$02d phút</string>
+    <string name="prog_m">%1$d phút</string>
+    <string name="prog_days">Hơn %1$d ngày</string>
+    <string name="prog_never">Chưa có ghi chép</string>
+    <string name="prog_tap">Bấm thẻ để ghi</string>
+    <string name="prog_over">Quá thời gian đã đặt</string>
+    <string name="prog_undo">Hủy</string>
+    <string name="prog_no_items">Chưa cài việc làm hằng ngày (Cài đặt › Việc làm hằng ngày)</string>
+    <string name="prog_row_a11y">Ghi một lần %1$s</string>
+    <string name="home_last_night">Đêm qua %1$d lần</string>
+    <string name="home_see_all">Xem tất cả ghi chép hôm nay</string>
+    <string name="home_group">Nhóm</string>
+    <string name="routine_title">Việc làm hằng ngày</string>
+    <string name="routine_entry_hint">Chọn những việc cần theo dõi ở “Tiến độ hôm nay” và làm vào buổi nào.</string>
+    <string name="routine_items">Việc theo giờ</string>
+    <string name="routine_items_hint">Đánh dấu việc muốn hiện trên bảng tiến độ, rồi chọn buổi cần làm.</string>
+    <string name="routine_ranges">Khung giờ của mỗi buổi</string>
+    <string name="routine_interval">Nhắc thay tã, trở mình</string>
+    <string name="routine_interval_hint">Quá thời gian này chưa ghi thì thẻ trên trang chính sẽ chuyển màu cam. Hãy đặt theo lời khuyên của nhân viên y tế.</string>
+    <string name="routine_off">Không nhắc</string>
+    <string name="routine_hours">%1$d giờ</string>
+    <string name="routine_bad_range">Giờ kết thúc phải sau giờ bắt đầu</string>
+    <string name="routine_cloud_note">Cài đặt này được đồng bộ cho người nhà, đổi điện thoại vẫn dùng được.</string>
+    <string name="set_limit_off">Không giới hạn</string>
+    <string name="home_recorded_at">Đã ghi %1$s lúc %2$s</string>
 </resources>

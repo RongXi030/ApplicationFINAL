@@ -35,7 +35,6 @@
     <string name="nav_schedule">班表</string>
     <string name="nav_helper">小幫手</string>
     <string name="nav_settings">設定</string>
-    <string name="nav_fhome">首頁</string>
     <string name="nav_notes">交接筆記</string>
 
     <!-- 照顧項目 -->
@@ -79,7 +78,6 @@
 
     <!-- S03/S04 首頁 -->
     <string name="home_elder">照顧%1$s</string>
-    <string name="home_today_count">今天已記錄 %1$d 次</string>
     <string name="home_hint">點一下就記錄，不用打字。按錯了，10 秒內可以撤銷。</string>
     <string name="home_night_mode">夜間模式</string>
     <string name="home_more">更多</string>
@@ -110,7 +108,7 @@
     <!-- S13 疲勞提醒 -->
     <string name="fatigue_dismiss">知道了</string>
     <string name="fatigue_msg_night">這 7 天你每晚都起來 2 次以上。你可以考慮喘息服務，讓別人幫你顧幾天。</string>
-    <string name="fatigue_msg_limit">今天你已經照顧超過 %1$d 次了，辛苦了。你可以考慮喘息服務，讓別人幫你顧一下。</string>
+    <string name="fatigue_msg_limit">今天「%1$s」已經超過 %2$d 次了，辛苦了。你可以考慮喘息服務，讓別人幫你顧一下。</string>
     <string name="fatigue_see_respite">看看喘息服務</string>
 
     <!-- S07 週報 -->
@@ -132,6 +130,7 @@
     <string name="week_card_title">%1$s的照顧週報</string>
     <string name="week_card_total">這週一共照顧 %1$d 次</string>
     <string name="week_speak_intro">%1$s 到 %2$s，%3$s這週一共被照顧了 %4$d 次。</string>
+    <string name="speak_date">%1$d 月 %2$d 日</string>
     <string name="week_speak_item">%1$s %2$d 次，</string>
     <string name="week_speak_night">有 %1$d 個晚上半夜起來，共 %2$d 次。</string>
     <string name="week_speak_more">比前一週多了 %1$d 次。</string>
@@ -266,8 +265,8 @@
     <string name="set_me">目前身分：%1$s（%2$s）</string>
     <string name="set_font">字體大小</string>
     <string name="set_night">夜間模式時段</string>
-    <string name="set_limit">單日照顧上限</string>
-    <string name="set_limit_hint">一天記錄超過這個次數時，只有你會收到疲勞提醒。</string>
+    <string name="set_limit">各項目單日上限</string>
+    <string name="set_limit_hint">某一項做超過這個次數時，只有你會收到疲勞提醒。不同項目不會加總。先選項目，再用加減調整。</string>
     <string name="set_limit_value">%1$d 次</string>
     <string name="set_fatigue">疲勞提醒</string>
     <string name="set_lock">私人區上鎖（4 位數密碼）</string>
@@ -281,7 +280,7 @@
     <string name="set_leave_cg_q">這會刪除這支手機上所有的照顧紀錄、班表和家人成員，不能復原。確定嗎？</string>
     <string name="set_leave_fam">離開群組</string>
     <string name="set_leave_fam_q">確定要離開照顧群組嗎？你認領的時段會變回等待認領。</string>
-    <string name="set_version">照顧看得見 v1.0（示範版）・資料只存在這支手機</string>
+    <string name="set_version">照顧看得見 v1.5</string>
     <string name="demo_title">示範功能</string>
     <string name="demo_note">示範版的所有成員都在同一支手機，可以切換身分看看家人端畫面。</string>
     <string name="demo_switch">切換使用者</string>
@@ -327,4 +326,32 @@
     <string name="sync_pending">正在連上雲端…（需要網路）</string>
     <string name="sync_off">單機示範版：資料只存在這支手機</string>
     <string name="group_cloud_note">請家人在自己的手機下載 App，選「我是家人，我有邀請碼」，輸入上面的 6 碼。</string>
+    <string name="prog_title">今日進度</string>
+    <string name="prog_due">該做了</string>
+    <string name="prog_since">距上次 %1$s</string>
+    <string name="prog_hm">%1$d 小時 %2$02d 分</string>
+    <string name="prog_m">%1$d 分</string>
+    <string name="prog_days">%1$d 天以上</string>
+    <string name="prog_never">還沒有紀錄</string>
+    <string name="prog_tap">點卡片即記錄</string>
+    <string name="prog_over">超過設定間隔</string>
+    <string name="prog_undo">撤銷</string>
+    <string name="prog_no_items">還沒有設定每日例行項目（設定 › 每日例行設定）</string>
+    <string name="prog_row_a11y">記錄一次%1$s</string>
+    <string name="home_last_night">昨晚 %1$d 次</string>
+    <string name="home_see_all">看今天全部紀錄</string>
+    <string name="home_group">群組</string>
+    <string name="routine_title">每日例行設定</string>
+    <string name="routine_entry_hint">決定首頁「今日進度」要追蹤哪些項目、在哪些時段做。</string>
+    <string name="routine_items">定時項目</string>
+    <string name="routine_items_hint">勾選要放進首頁進度格的項目，再勾每個項目要在哪些時段做。</string>
+    <string name="routine_ranges">時段時間範圍</string>
+    <string name="routine_interval">換尿布、翻身提醒間隔</string>
+    <string name="routine_interval_hint">超過這段時間沒有記錄，首頁的卡片會變橘色。請依醫護人員的建議設定。</string>
+    <string name="routine_off">不提醒</string>
+    <string name="routine_hours">%1$d 小時</string>
+    <string name="routine_bad_range">結束時間要比開始時間晚</string>
+    <string name="routine_cloud_note">這些設定會同步給家人，換手機也能沿用。</string>
+    <string name="set_limit_off">不設上限</string>
+    <string name="home_recorded_at">%1$s %2$s 已記錄</string>
 </resources>
