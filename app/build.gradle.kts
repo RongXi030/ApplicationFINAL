@@ -17,8 +17,8 @@ android {
         applicationId = "com.example.applicationfinal"
         minSdk = 24
         targetSdk = 37
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // 測試用：./gradlew installDebug -PuseEmulator=true 會連到電腦上的 Firebase 模擬器
